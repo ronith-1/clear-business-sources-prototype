@@ -39,13 +39,16 @@
   --color-surface-white: #FFFFFF;
   --color-surface-z1: #F5F6F8;
   --color-surface-z2: #F8F9FE;
-  --color-surface-table-header: #F2F2F2;
 
   /* Borders */
   --color-border: #E6E6E6;
-  /* Figma node 14629:2955 (Table) — detail-table container border and zebra tint */
-  --color-border-table: rgba(5,5,82,0.1);
-  --color-surface-table-row-alt: rgba(5,5,82,0.02);
+  /* Figma node 14629:2955. A shared row-list surface treatment — a blue-tinted
+     neutral family, unlike the grey neutrals above. Used by the output list
+     (which is what the node actually depicts) and by the deep-dive tables, so
+     the two read as the same component family. */
+  --color-border-row-list: rgba(5,5,82,0.1);
+  --color-surface-row-alt: rgba(5,5,82,0.02);
+  --color-surface-row-head: rgba(5,5,82,0.04);
 
   /* Status */
   --color-pass: #14804A;
@@ -432,8 +435,11 @@ body {
 }
 
 /* Output list */
+/* Figma node 14629:2955 is this component — 18 CLEAR sections, each with a
+   status value. Colours only; row height, padding and label capitalisation
+   are left as they were. */
 .output-list {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-row-list);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -448,7 +454,10 @@ body {
   cursor: pointer;
   text-align: left;
 }
-.output-row:nth-child(even) { background: var(--color-surface-z1); }
+/* odd, not even: the Figma tints the FIRST row (Judgements) and alternates
+   from there. The detail tables keep even-tinting because they have a header
+   row above the body, so their first data row already sits against a tint. */
+.output-row:nth-child(odd) { background: var(--color-surface-row-alt); }
 .output-row:hover { background: var(--color-surface-z2); }
 .output-row .result { font: var(--font-body2-medium); flex-shrink: 0; }
 .result-pass { color: var(--color-pass); }
@@ -616,8 +625,7 @@ body {
 
 .detail-table-wrap {
   overflow-x: auto;
-  /* Figma node 14629:2955: table border is rgba(5,5,82,0.1) */
-  border: 1px solid var(--color-border-table);
+  border: 1px solid var(--color-border-row-list);
   border-radius: var(--radius-md);
 }
 .detail-table { border-collapse: collapse; width: 100%; min-width: 720px; }
@@ -626,10 +634,10 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--color-text-secondary);
-  background: var(--color-surface-table-header);
+  background: var(--color-surface-row-head);
   text-align: left;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border-row-list);
   white-space: nowrap;
 }
 .detail-table td {
@@ -638,8 +646,7 @@ body {
   padding: 14px 16px;
   vertical-align: top;
 }
-/* Figma node 14629:2955: zebra row tint is rgba(5,5,82,0.02) */
-.detail-table tbody tr:nth-child(even) { background: var(--color-surface-table-row-alt); }
+.detail-table tbody tr:nth-child(even) { background: var(--color-surface-row-alt); }
 .detail-table tbody tr:hover { background: var(--color-surface-z2); }
 
 .no-records {
