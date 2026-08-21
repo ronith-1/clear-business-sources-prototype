@@ -830,6 +830,83 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 }
 .overflow-menu .menu-header + .overflow-item { border-top: none; }
 
+/* ---- Related parties card ---- */
+/* The selector row is the card's own control strip. It is position:relative so
+   the shared .overflow-menu can anchor inside it exactly as it does in the
+   entity strip. */
+.party-select-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 0;
+  flex-wrap: wrap;
+}
+/* The button shows the SELECTION, not the control's name — the card title
+   already says "Related parties", so repeating it inside the most prominent
+   control would spend it on a word the header just said. */
+.party-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 260px;
+  max-width: 420px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-white);
+  border-radius: var(--radius-md);
+  font: var(--font-body2-medium);
+  color: var(--color-text-primary);
+  padding: 8px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.party-select:hover { background: var(--color-surface-z2); }
+.party-select .party-select-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.party-select .party-caret { font-size: 18px; color: var(--color-text-tertiary); flex-shrink: 0; }
+.party-select-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--font-body2);
+  color: var(--color-text-tertiary);
+}
+.party-select-counts .badge { margin-left: 0; }
+
+/* Type icon. Rendered on EVERY row, not only people — marking one type as the
+   exception would be a lie when the mix varies application to application. */
+.party-type-icon {
+  font-size: 18px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+.overflow-item .party-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.overflow-item .party-row .party-type-icon { margin-top: 1px; }
+.overflow-item .party-row > span { min-width: 0; }
+.party-select .party-type-icon { color: var(--color-text-secondary); }
+
+/* Meta line under the selector: relationship + status, shown for every party
+   regardless of type, so the card keeps its shape as you switch between a
+   business and a person. */
+.party-meta .party-relation { color: var(--color-text-secondary); }
+.party-card .party-meta { border-bottom: 1px solid var(--color-border); }
+
+/* P3 type headers reuse the flag-group header styling but carry a type glyph. */
+.menu-header .type-icon {
+  font-size: 15px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
 /* ============ Prototype control panel ============ */
 /* The Prototype button hides until the bottom-right corner is hovered
    for 2s (an invisible fixed hotspot arms it). Visibility carries the
@@ -1570,6 +1647,48 @@ body.kyb-annotate .src-legend { display: flex; }
     </div>
   </main>
 
+  <!-- Related parties card(s). One card in P1/P3; the second appears only in
+       P2 (split cards). Both are rendered by renderPartyCard(). -->
+  <section class="main-card hv-card party-card" id="moduleParties">
+    <div class="module-header">
+      <div class="module-icon"><span class="material-symbols-rounded" data-party-icon>groups</span></div>
+      <h2 class="module-title" data-party-title>Related parties</h2>
+    </div>
+    <div class="party-select-row" data-party-select></div>
+    <div class="attempt-meta party-meta" data-party-meta></div>
+    <div class="module-body" data-party-body>
+      <section class="io-col">
+        <p class="hv-overline">Inputs</p>
+        <div class="input-tabs" data-party-input-tabs></div>
+        <div class="kv-table" data-party-input-kv></div>
+      </section>
+      <section class="io-col">
+        <p class="hv-overline">Output</p>
+        <div class="output-list" data-party-output></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="main-card hv-card party-card" id="modulePeople" style="display:none">
+    <div class="module-header">
+      <div class="module-icon"><span class="material-symbols-rounded" data-party-icon>person</span></div>
+      <h2 class="module-title" data-party-title>People of interest</h2>
+    </div>
+    <div class="party-select-row" data-party-select></div>
+    <div class="attempt-meta party-meta" data-party-meta></div>
+    <div class="module-body" data-party-body>
+      <section class="io-col">
+        <p class="hv-overline">Inputs</p>
+        <div class="input-tabs" data-party-input-tabs></div>
+        <div class="kv-table" data-party-input-kv></div>
+      </section>
+      <section class="io-col">
+        <p class="hv-overline">Output</p>
+        <div class="output-list" data-party-output></div>
+      </section>
+    </div>
+  </section>
+
   <!-- KYB Verification module card -->
   <section class="main-card hv-card" id="moduleKyb">
     <div class="module-header">
@@ -1679,8 +1798,26 @@ body.kyb-annotate .src-legend { display: flex; }
     <button id="panelClose" aria-label="Close"><span class="material-symbols-rounded">close</span></button>
   </div>
 
-  <div class="proto-group" id="groupMode">
-    <p>Nav variation</p>
+  <div class="proto-group" id="groupPartyMode">
+    <p>Related parties</p>
+    <div class="opts">
+      <button class="active" data-party-mode="typed">P1 · Typed rows</button>
+      <button data-party-mode="split">P2 · Split cards</button>
+      <button data-party-mode="sectioned">P3 · Sectioned menu</button>
+    </div>
+    <p class="proto-hint">How a person of interest is represented alongside businesses. P1: one list, a type icon per row, grouped by flag. P2: businesses and people as separate cards, each with its own selector. P3: one list, grouped by type instead of by flag.</p>
+  </div>
+
+  <div class="proto-group">
+    <button class="proto-switch" id="legacyNavSwitch">
+      Old in-card nav
+      <span class="track"></span>
+    </button>
+    <p class="proto-hint">Parks the Related parties card and brings back the pre-split navigation (Variations 1, 2, A, B, D, E) inside the CLEAR card. Kept for comparison — the card is the intended direction.</p>
+  </div>
+
+  <details class="proto-group proto-section" id="groupMode">
+    <summary>Nav variation (superseded)</summary>
     <div class="opts">
       <button class="active" data-mode="grouped">Variation 1 · Grouped menu</button>
       <button data-mode="triage">Variation 2 · Triage</button>
@@ -1694,7 +1831,7 @@ body.kyb-annotate .src-legend { display: flex; }
         <button data-mode="pinboard">E · Banner + tabs</button>
       </div>
     </details>
-  </div>
+  </details>
 
   <div class="proto-group" id="groupScenario">
     <p>Scenario</p>
@@ -1862,6 +1999,37 @@ function makeInputs(biz, ownerNames = []) {
   return inputs;
 }
 
+/* A person of interest has no business behind them, so there is nothing to tab
+   between — one group means renderPartyInputs() skips the tab strip entirely
+   rather than drawing a strip of one. Same field shape as an Owner group, so
+   the kv table needs no special case. */
+function makePersonInputs(name, p = {}) {
+  return {
+    'Person': [
+      ['Full Name', name],
+      ['Date of Birth', p.dob || '-'],
+      ['SSN', p.ssn || '-'],
+      ['Address', p.address || '-'],
+      ['City', p.city || '-'],
+      ['State', p.state || '-'],
+      ['Zipcode', p.zipcode || '-'],
+    ],
+  };
+}
+
+/* Sections that only make sense for a legal entity. A person's output list is
+   the 18 minus these.
+   PLACEHOLDER — this split is our guess, not a domain answer. See
+   docs/PM-QUESTIONS.md Q1. Businesses currently drop nothing (they still show
+   Death Record), which may also be wrong. */
+const BUSINESS_ONLY_SECTIONS = [
+  'business-overview', 'executives', 'sec', 'ucc', 'licenses', 'marijuana',
+];
+
+function makePersonSections(overrides = {}) {
+  return makeSections(overrides).filter((s) => !BUSINESS_ONLY_SECTIONS.includes(s.id));
+}
+
 const CRIMINAL_ROWS = {
   columns: ['Offense', 'Disposition', 'Status', 'Severity', 'Category', 'Case Number', 'Bail Amount'],
   rows: [
@@ -1876,6 +2044,44 @@ const CRIMINAL_ROWS = {
 };
 
 /* --- The businesses --- */
+/* PEOPLE — standalone persons of interest. Disjoint from OWNERS by design:
+   nobody appears both as a person row and as an owner subtext under a
+   business, so a person row is never a second view of someone already listed.
+
+   makePerson(id, name, relation, details, sectionOverrides) */
+function makePerson(id, name, relation, details, overrides = {}) {
+  return {
+    id, name, relation,
+    kind: 'person',
+    shortName: name,
+    owners: [],
+    inputs: makePersonInputs(name, details),
+    sections: makePersonSections(overrides),
+  };
+}
+
+const PEOPLE = [
+  makePerson('lena-ostrowski', 'Lena Ostrowski', 'Signatory on account',
+    { dob: '1974-08-09', ssn: 'XXX-XX-5513', address: '1129 Guerrero Street', city: 'San Francisco', state: 'California', zipcode: '94110' },
+    {
+      criminal: { status: 'review', flag: true,
+        checks: [['Felony', 'Yes'], ['Trust Crime', 'Yes'], ['Active supervision or Incarceration', 'No'],
+                 ['Open criminal record', 'Yes'], ['Multiple convictions', 'Yes'], ['Recent criminal records', 'No']],
+        ...CRIMINAL_ROWS },
+      liens: { status: 'review',
+        checks: [['Active tax liens', 'Yes'], ['Recent lien filings', 'No'], ['Released liens', 'Yes']],
+        columns: ['Lien Type', 'Filing Authority', 'Amount', 'Status', 'Filing Date'],
+        rows: [
+          ['Federal Tax Lien', 'IRS', '$36,900', 'Active', '2024-08-14'],
+          ['State Tax Lien', 'CA Franchise Tax Board', '$4,120', 'Released', '2021-05-02'],
+        ] },
+    }),
+  makePerson('victor-ramsay', 'Victor Ramsay', 'Frequent transactions',
+    { dob: '1988-01-30', ssn: 'XXX-XX-9046', address: '742 Alabama Street', city: 'San Francisco', state: 'California', zipcode: '94110' }),
+  makePerson('nadia-haddad', 'Nadia Haddad', 'Unknown relation',
+    { dob: '1992-07-17', ssn: 'XXX-XX-2288', address: '55 Rockridge Blvd', city: 'Oakland', state: 'California', zipcode: '94618' }),
+];
+
 const BASE_BUSINESSES = [
   {
     id: 'main',
@@ -1961,11 +2167,13 @@ const BASE_BUSINESSES = [
     ['ridgeline', 'Ridgeline Property Group', 'Owner 2', ['Priya Anand', 'Tomas Ferreira'], '77 Grand Ave', 'Oakland', '94612', 1875000],
     ['bayline', 'Bayline Logistics Inc', 'Frequent transactions', ['Marcus Webb'], '1900 Middle Harbor Rd', 'Oakland', '94607', 2960100],
     ['sundial', 'Sundial Coffee Roasters LLC', 'Owner 2', ['Priya Anand'], '512 Valencia Street', 'San Francisco', '94110', 415800],
-    ['northgate', 'Northgate Auto Repair', 'Unknown relation', ['Ellis Nakamura'], '3401 San Pablo Ave', 'Berkeley', '94702', 388200],
+    /* owners: [] — CLEAR found the business but resolved no owner. The row
+       renders with no subtext at all, not a dash. */
+    ['northgate', 'Northgate Auto Repair', 'Unknown relation', [], '3401 San Pablo Ave', 'Berkeley', '94702', 388200],
     ['emerald-bay', 'Emerald Bay Consulting', 'Owner 1', ['Daniel Reyes', 'Ruth Vasquez'], '101 Montgomery Street', 'San Francisco', '94104', 1240600],
     ['harbor-point', 'Harbor Point Realty LLC', 'Owner 2', ['Priya Anand'], '250 Bay Street', 'San Francisco', '94133', 2105700],
     ['twin-peaks', 'Twin Peaks Web Services', 'Frequent transactions', ['Ellis Nakamura'], '1355 Market Street', 'San Francisco', '94103', 730900],
-    ['golden-gate', 'Golden Gate Textiles', 'Unknown relation', ['Amara Diallo'], '600 Illinois Street', 'San Francisco', '94107', 1580200],
+    ['golden-gate', 'Golden Gate Textiles', 'Unknown relation', [], '600 Illinois Street', 'San Francisco', '94107', 1580200],
     ['cypress-lane', 'Cypress Lane Bakery', 'Owner 2', ['Priya Anand', 'Grace Okonkwo'], '4001 Judah Street', 'San Francisco', '94122', 296400],
     ['redwood', 'Redwood Analytics LLC', 'Owner 1', ['Daniel Reyes'], '1 Kearny Street', 'San Francisco', '94108', 985100],
     ['mission-bay', 'Mission Bay Imports', 'Frequent transactions', ['Tomas Ferreira'], '1650 Third Street', 'San Francisco', '94158', 3210800],
@@ -1975,6 +2183,16 @@ const BASE_BUSINESSES = [
     inputs: makeInputs({ name, address, city, state: 'California', zipcode, annualRevenue }, owners),
     sections: makeSections(),
   })),
+
+  /* --- people of interest ---
+     A person is a full peer, same as any business: own inputs, own output
+     sections, own deep-dive drawer. Two things differ — inputs are a single
+     personal group (no Business tab, no Owner tabs), and the output list drops
+     the business-only sections.
+
+     Names here are deliberately absent from OWNERS: a person in this list is
+     never also an owner listed under a business in the same set. */
+  ...PEOPLE,
 ];
 
 /* --- Heavy scenario: 4 extra flagged + 4 extra clean businesses.
@@ -2079,7 +2297,12 @@ const HEAVY_CLEAN = [
   shortName: name.replace(/ (LLC|Inc|Group)$/, ''),
   inputs: makeInputs({ name, address, city, state: 'California', zipcode, annualRevenue }, owners),
   sections: makeSections(),
-}));
+})).concat([
+  makePerson('otto-lindqvist', 'Otto Lindqvist', 'Signatory on account',
+    { dob: '1979-04-25', ssn: 'XXX-XX-6671', address: '19 Corte Madera Ave', city: 'Mill Valley', state: 'California', zipcode: '94941' }),
+  makePerson('imani-brooks', 'Imani Brooks', 'Frequent transactions',
+    { dob: '1995-10-02', ssn: 'XXX-XX-1834', address: '822 Telegraph Ave', city: 'Oakland', state: 'California', zipcode: '94612' }),
+]);
 
 /* BUSINESSES is rebuilt when the scenario toggle changes. Flagged extras
    are spliced in after the base flagged ones so tab/list order stays
@@ -2090,6 +2313,9 @@ function buildBusinesses(scenario) {
     ? [...BASE_BUSINESSES.slice(0, 3), ...HEAVY_FLAGGED, ...BASE_BUSINESSES.slice(3), ...HEAVY_CLEAN]
     : [...BASE_BUSINESSES];
   BUSINESSES.forEach((b) => {
+    /* Everything is a business unless it says otherwise, so the ~30 existing
+       entries need no edit. */
+    b.kind = b.kind || 'business';
     b.status = b.sections.some((s) => s.status === 'fail') ? 'fail'
              : b.sections.some((s) => s.status === 'review') ? 'review' : 'pass';
     b.flagged = !b.primary && b.status !== 'pass';
@@ -2117,6 +2343,23 @@ const state = {
   tempTabs: [],        // ids opened from overflow (Variations A, E)
   triageOpen: false,   // banner list expanded (Variations C, D, E)
   inputTab: 'Owner 1',
+
+  /* --- Related parties card ---
+     partyMode is the live variation set. The lettered modes above are the
+     earlier in-card navigation explorations, superseded by this card but kept
+     rather than deleted (see docs/PM-QUESTIONS.md Q6).
+
+     'typed'     → P1: one card, one flag-grouped menu, a type icon per row
+     'split'     → P2: two cards, businesses and people each with own selector
+     'sectioned' → P3: one card, menu grouped by type first, flag on the row */
+  partyMode: 'typed',
+  /* The Related parties card supersedes the A-F in-card navigation. Those are
+     parked behind this switch rather than deleted, so the comparison is still
+     reachable if the card turns out to be the wrong direction (Q6). */
+  legacyNav: false,
+  partyId: null,       // selection in the main parties card
+  peopleId: null,      // selection in P2's people card
+  partyTabs: {},       // per-card input tab, keyed by card id
 };
 
 /* Variations whose entity navigation is driven by the banner */
@@ -2142,15 +2385,42 @@ function overflowBusinesses() {
 function isOnScreen(b) {
   return b.primary || b.flagged || state.tempTabs.includes(b.id);
 }
-/* Owner names under the business name. Always rendered; the panel's
-   Owner subtext switch hides it with a class on <body>. */
+/* The subtext slot holds THE INDIVIDUALS ATTACHED TO THIS PARTY. A business
+   with owners lists them. A business whose owner CLEAR could not resolve, and a
+   person (who has no attached individuals by definition), render nothing at all
+   — the row closes up.
+
+   Deliberately NOT reused for "relationship" on person rows: the slot means one
+   thing and is sometimes empty, rather than meaning two things row to row.
+   Relationship lives on the party card's meta line, where every party shows it.
+
+   The panel's Owner subtext switch hides this with a class on <body>. */
 function ownerLine(b) {
-  return `<div class="biz-relation">${b.owners && b.owners.length ? b.owners.join(', ') : '—'}</div>`;
+  if (!b.owners || !b.owners.length) return '';
+  return `<div class="biz-relation">${b.owners.join(', ')}</div>`;
 }
+
+const isPerson = (b) => b.kind === 'person';
+/* storefront is already this prototype's business glyph (the Business input
+   tab uses it), so typing rows costs no new vocabulary. */
+const typeIcon = (b) =>
+  `<span class="material-symbols-rounded party-type-icon">${isPerson(b) ? 'person' : 'storefront'}</span>`;
+
+/* Every entity that is not the applicant. Name is deliberate: once people are
+   in it, "associated businesses" is false. */
+const relatedParties = () => BUSINESSES.filter((b) => !b.primary);
 
 function renderEntityStrip() {
   const strip = $('#entityStrip');
   const crumb = $('#breadcrumbBar');
+  /* Related parties card is on: the CLEAR card shows the applicant and only
+     the applicant. No strip, no breadcrumb, no card-swapping drill-in. */
+  if (!state.legacyNav) {
+    state.currentId = 'main';
+    strip.style.display = 'none';
+    crumb.style.display = 'none';
+    return;
+  }
   const current = byId(state.currentId);
   const isOverflowCurrent = !current.primary && !current.flagged;
 
@@ -2450,7 +2720,8 @@ function renderTriage() {
   const wrap = $('#triageWrap');
   const onApplicant = state.currentId === 'main';
   /* C is the only banner mode that hides itself on drill-in */
-  const hidden = !BANNER_MODES.includes(state.mode)
+  const hidden = !state.legacyNav
+              || !BANNER_MODES.includes(state.mode)
               || (state.mode === 'triage' && !onApplicant);
   if (hidden) {
     wrap.style.display = 'none';
@@ -2539,12 +2810,217 @@ function renderTriage() {
     r.addEventListener('click', () => selectBusiness(r.dataset.biz)));
 }
 
+/* =====================================================================
+   RELATED PARTIES CARD
+
+   The list of everything CLEAR returned alongside the applicant, as its own
+   card. Previously this lived inside the CLEAR card and drilling in SWAPPED
+   that card's body — you lost the applicant the moment you looked at anything
+   else. Two cards means both are on screen at once.
+
+   Three row shapes now arrive: business + owners, business with no resolved
+   owner, and a standalone person of interest. The three partyMode variations
+   differ ONLY in the selector/menu layer; the meta line, inputs, outputs and
+   drawer below are shared.
+   ===================================================================== */
+
+/* Something is always selected — an empty card body on load is dead space.
+   First flagged, else first in list: the flagged one is what the reviewer
+   opened this card for. */
+function defaultPartyId(list) {
+  if (!list.length) return null;
+  return (list.find((b) => b.flagged) || list[0]).id;
+}
+
+/* One row. `icons` is off in P2, where the card title already states the type
+   and a per-row glyph would just repeat it. */
+function partyMenuRow(b, icons = true) {
+  return `
+    <button class="overflow-item" data-biz="${b.id}">
+      <span class="party-row">
+        ${icons ? typeIcon(b) : ''}
+        <span>
+          <span class="biz-name">${b.flagged ? `<span class="flag-dot dot-${b.status}"></span>` : ''}${b.name}</span>
+          ${ownerLine(b)}
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result ${resultClass[b.status]}">${statusLabel[b.status]}</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>`;
+}
+
+/* P1 / P2 menu — flag status is the grouping axis, because flag status is what
+   drives the reviewer's work. Type is an attribute of the row, not a reason to
+   relocate it. */
+function menuByFlag(list, icons = true) {
+  const flagged = list.filter((b) => b.flagged);
+  const clean = list.filter((b) => !b.flagged);
+  return (flagged.length ? groupHead('flagged', flagged.length) + flagged.map((b) => partyMenuRow(b, icons)).join('') : '')
+       + (clean.length ? groupHead('clean', clean.length) + clean.map((b) => partyMenuRow(b, icons)).join('') : '');
+}
+
+/* P3 menu — type is the grouping axis instead. Flag status falls back to the
+   per-row pill and dot, so nothing is lost, but it stops being scannable as a
+   group. That trade is the whole point of running this as a variation. */
+function typeHead(icon, label, count) {
+  return `<p class="menu-header"><span class="material-symbols-rounded type-icon">${icon}</span>${label} (${count})</p>`;
+}
+function menuByType(list) {
+  const flagFirst = (arr) => [...arr.filter((b) => b.flagged), ...arr.filter((b) => !b.flagged)];
+  const biz = flagFirst(list.filter((b) => !isPerson(b)));
+  const ppl = flagFirst(list.filter(isPerson));
+  return (biz.length ? typeHead('storefront', 'Businesses', biz.length) + biz.map((b) => partyMenuRow(b, false)).join('') : '')
+       + (ppl.length ? typeHead('person', 'People', ppl.length) + ppl.map((b) => partyMenuRow(b, false)).join('') : '');
+}
+
+/* Renders either card from a filtered list, so P2 costs no duplicated logic. */
+function renderPartyCard(cardEl, cfg) {
+  const { list, selectedId, onSelect, menuHtml, title, icon } = cfg;
+  if (!list.length) { cardEl.style.display = 'none'; return; }
+  cardEl.style.display = '';
+
+  cardEl.querySelector('[data-party-title]').textContent = title;
+  cardEl.querySelector('[data-party-icon]').textContent = icon;
+
+  const current = list.find((b) => b.id === selectedId) || list[0];
+  const flaggedCount = list.filter((b) => b.flagged).length;
+  const noun = list.every(isPerson) ? 'people' : list.some(isPerson) ? 'parties' : 'businesses';
+
+  /* The button carries the selection; the card title carries the label. */
+  const selectRow = cardEl.querySelector('[data-party-select]');
+  selectRow.innerHTML = `
+    <button class="party-select" data-party-trigger>
+      ${typeIcon(current)}
+      <span class="party-select-name">${current.name}</span>
+      <span class="material-symbols-rounded party-caret">expand_more</span>
+    </button>
+    <span class="party-select-counts">
+      ${list.length} ${noun}
+      ${flaggedCount ? `<span class="badge badge-review">${flaggedCount} flagged</span>` : ''}
+    </span>
+    <div class="overflow-menu party-menu" data-party-menu>${menuHtml}</div>`;
+
+  /* Relationship lives here, not in the row subtext — every party has one,
+     whatever its type, so the card keeps its shape as you switch. */
+  cardEl.querySelector('[data-party-meta]').innerHTML = `
+    <span class="party-relation">${current.relation || '—'}</span>
+    <span><span class="label">Status:</span> <span class="badge ${badgeClass[current.status]}">${statusLabel[current.status]}</span></span>`;
+
+  renderPartyBody(cardEl, current);
+
+  const trigger = selectRow.querySelector('[data-party-trigger]');
+  const menu = selectRow.querySelector('[data-party-menu]');
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wasOpen = menu.classList.contains('open');
+    closeAllPartyMenus();
+    menu.classList.toggle('open', !wasOpen);
+  });
+  menu.querySelectorAll('.overflow-item').forEach((item) =>
+    item.addEventListener('click', () => {
+      menu.classList.remove('open');
+      onSelect(item.dataset.biz);
+    }));
+}
+
+/* Inputs + outputs for the selected party. A person has one input group, so
+   the tab strip has nothing to switch between and is dropped rather than drawn
+   as a strip of one. */
+function renderPartyBody(cardEl, b) {
+  const key = cardEl.id;
+  const groups = Object.keys(b.inputs);
+  if (!groups.includes(state.partyTabs[key])) state.partyTabs[key] = groups[0];
+
+  const tabsEl = cardEl.querySelector('[data-party-input-tabs]');
+  if (groups.length < 2) {
+    tabsEl.innerHTML = '';
+    tabsEl.style.display = 'none';
+  } else {
+    tabsEl.style.display = '';
+    tabsEl.innerHTML = groups.map((t) => `
+      <button class="input-tab ${t === state.partyTabs[key] ? 'active' : ''}" data-tab="${t}">
+        ${t === 'Business' ? '<span class="material-symbols-rounded">storefront</span>' : ''}${t}
+      </button>`).join('');
+    tabsEl.querySelectorAll('.input-tab').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        state.partyTabs[key] = btn.dataset.tab;
+        renderPartyBody(cardEl, b);
+      }));
+  }
+
+  cardEl.querySelector('[data-party-input-kv]').innerHTML =
+    (b.inputs[state.partyTabs[key]] || []).map(([k, v]) => `
+      <div class="kv-row">
+        <span class="k">${k}</span>
+        <span class="v ${v === '-' ? 'empty' : ''}">${v}</span>
+      </div>`).join('');
+
+  const out = cardEl.querySelector('[data-party-output]');
+  out.innerHTML = b.sections.map((sec) => `
+    <button class="output-row" data-section="${sec.id}">
+      <span>${sec.title}</span>
+      <span class="result ${resultClass[sec.status]}">${statusLabel[sec.status]}</span>
+    </button>`).join('');
+  out.querySelectorAll('.output-row').forEach((row) =>
+    row.addEventListener('click', () => openDrawer(row.dataset.section, b.id)));
+}
+
+function closeAllPartyMenus() {
+  document.querySelectorAll('[data-party-menu]').forEach((m) => m.classList.remove('open'));
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-party-menu]') && !e.target.closest('[data-party-trigger]')) {
+    closeAllPartyMenus();
+  }
+});
+
+function renderPartyCards() {
+  const main = $('#moduleParties');
+  const people = $('#modulePeople');
+  if (state.legacyNav) {
+    main.style.display = 'none';
+    people.style.display = 'none';
+    return;
+  }
+  const parties = relatedParties();
+
+  if (state.partyMode === 'split') {
+    const biz = parties.filter((b) => !isPerson(b));
+    const ppl = parties.filter(isPerson);
+    if (!biz.some((b) => b.id === state.partyId)) state.partyId = defaultPartyId(biz);
+    if (!ppl.some((b) => b.id === state.peopleId)) state.peopleId = defaultPartyId(ppl);
+    renderPartyCard(main, {
+      list: biz, selectedId: state.partyId, menuHtml: menuByFlag(biz, false),
+      title: 'Associated businesses', icon: 'storefront',
+      onSelect: (id) => { state.partyId = id; renderPartyCards(); },
+    });
+    renderPartyCard(people, {
+      list: ppl, selectedId: state.peopleId, menuHtml: menuByFlag(ppl, false),
+      title: 'People of interest', icon: 'person',
+      onSelect: (id) => { state.peopleId = id; renderPartyCards(); },
+    });
+    return;
+  }
+
+  people.style.display = 'none';
+  if (!parties.some((b) => b.id === state.partyId)) state.partyId = defaultPartyId(parties);
+  renderPartyCard(main, {
+    list: parties, selectedId: state.partyId,
+    menuHtml: state.partyMode === 'sectioned' ? menuByType(parties) : menuByFlag(parties, true),
+    title: 'Related parties', icon: 'groups',
+    onSelect: (id) => { state.partyId = id; renderPartyCards(); },
+  });
+}
+
 function render() {
   renderEntityStrip();
   renderTriage();
   renderAttemptMeta();
   renderInputs();
   renderOutputs();
+  renderPartyCards();
 }
 
 /* =====================================================================
@@ -2635,8 +3111,11 @@ drawerContent.addEventListener('scroll', () => {
   if (current) setActive(current.dataset.section);
 });
 
-function openDrawer(sectionId) {
-  if (drawerBizId !== state.currentId) renderDrawer(state.currentId);
+/* bizId is explicit: output rows now live in two places — the applicant's
+   CLEAR card and the Related parties card — and each must open the drawer
+   scoped to its own entity. */
+function openDrawer(sectionId, bizId = state.currentId) {
+  if (drawerBizId !== bizId) renderDrawer(bizId);
   drawer.classList.add('open');
   scrim.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -2682,6 +3161,19 @@ function wireGroup(groupId, key, apply) {
 
 wireGroup('#groupMode', 'mode', (mode) => {
   state.mode = mode;
+  resetNav();
+  render();
+});
+
+wireGroup('#groupPartyMode', 'partyMode', (partyMode) => {
+  state.partyMode = partyMode;
+  render();
+});
+
+/* Not wireSwitch(): that one is pure visibility via a body class. This flips
+   which navigation model is live, so it has to re-render. */
+$('#legacyNavSwitch').addEventListener('click', (e) => {
+  state.legacyNav = e.currentTarget.classList.toggle('on');
   resetNav();
   render();
 });
