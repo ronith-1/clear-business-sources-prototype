@@ -282,6 +282,14 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 
 .party-select .party-caret { font-size: 18px; color: var(--color-text-tertiary); flex-shrink: 0; }
 
+/* Flagged count on the closed control, in the status tag's colours. */
+.party-select .select-flag {
+  font: var(--font-secondary);
+  padding: 1px 7px;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+
 /* Total only. The flagged count lives on the type tabs and nowhere else --
    carrying it here too stated the same number twice, a few pixels apart. */
 .party-select-counts {
@@ -587,7 +595,7 @@ body {
 <div class="well">
   
   
-  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses</span></div>
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="badge badge-review select-flag">3</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses</span></div>
   <div class="overflow-menu">
     <div class="menu-type-tabs">
       <button class="party-type-tab in-menu active" data-type="business">
@@ -800,7 +808,7 @@ body {
 <div class="well">
   
   
-  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">17 parties</span></div>
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="badge badge-review select-flag">3</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">17 parties</span></div>
   <div class="overflow-menu">
     
     <p class="menu-header"><span class="head-dot"></span>Flagged (3)</p>
@@ -1040,7 +1048,7 @@ body {
 <div class="well">
   <p class="well-label">Card 1</p>
   
-  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses</span></div>
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="badge badge-review select-flag">2</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses</span></div>
   <div class="overflow-menu">
     
     <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
@@ -1231,7 +1239,7 @@ body {
 <div class="well">
   <p class="well-label">Card 2</p>
   
-  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">person</span><span class="party-select-name">Lena Ostrowski</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">3 people</span></div>
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">person</span><span class="party-select-name">Lena Ostrowski</span><span class="badge badge-review select-flag">1</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">3 people</span></div>
   <div class="overflow-menu">
     
     <p class="menu-header"><span class="head-dot"></span>Flagged (1)</p>
@@ -1301,7 +1309,7 @@ body {
         <span class="type-count">3</span>
         <span class="badge badge-review type-flag" title="1 flagged">1</span>
       </button></div>
-  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses</span></div>
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="badge badge-review select-flag">3</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses</span></div>
   <div class="overflow-menu">
     
     <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>

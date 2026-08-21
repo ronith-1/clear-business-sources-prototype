@@ -880,6 +880,13 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
   white-space: nowrap;
 }
 .party-select .party-caret { font-size: 18px; color: var(--color-text-tertiary); flex-shrink: 0; }
+/* Flagged count on the closed control, in the status tag's colours. */
+.party-select .select-flag {
+  font: var(--font-secondary);
+  padding: 1px 7px;
+  line-height: 16px;
+  flex-shrink: 0;
+}
 /* Total only. The flagged count lives on the type tabs and nowhere else —
    carrying it here too stated the same number twice, a few pixels apart. */
 .party-select-counts {
@@ -3036,7 +3043,7 @@ function typeTabsHtml(parties, inMenu = false) {
 
 /* Renders either card from a filtered list, so P2 costs no duplicated logic. */
 function renderPartyCard(cardEl, cfg) {
-  const { list, selectedId, onSelect, menuHtml, title, icon, typeTabs, menuTabs } = cfg;
+  const { list, selectedId, onSelect, menuHtml, title, icon, typeTabs, menuTabs, flaggedTotal } = cfg;
   if (!list.length) { cardEl.style.display = 'none'; return; }
   cardEl.style.display = '';
 
@@ -3048,12 +3055,17 @@ function renderPartyCard(cardEl, cfg) {
   const current = list.find((b) => b.id === selectedId) || list[0];
   const noun = list.every(isPerson) ? 'people' : list.some(isPerson) ? 'parties' : 'businesses';
 
-  /* The button carries the selection; the card title carries the label. */
+  /* The button carries the selection, and the flagged count for EVERYTHING the
+     card covers — not just the active type. That is the number worth seeing
+     with the menu shut: it says "something in here needs review" before you
+     open anything. The tabs inside then break it down per type. */
   const selectRow = cardEl.querySelector('[data-party-select]');
+  const worstOverall = (cfg.flaggedSet || list).some((b) => b.flagged && b.status === 'fail') ? 'fail' : 'review';
   selectRow.innerHTML = `
     <button class="party-select" data-party-trigger>
       ${typeIcon(current)}
       <span class="party-select-name">${current.name}</span>
+      ${flaggedTotal ? `<span class="badge ${badgeClass[worstOverall]} select-flag" title="${flaggedTotal} flagged">${flaggedTotal}</span>` : ''}
       <span class="material-symbols-rounded party-caret">expand_more</span>
     </button>
     <span class="party-select-counts">${list.length} ${noun}</span>
@@ -3184,11 +3196,13 @@ function renderPartyCards() {
     if (!ppl.some((b) => b.id === state.peopleId)) state.peopleId = defaultPartyId(ppl);
     renderPartyCard(main, {
       list: biz, selectedId: state.partyId, menuHtml: menuByFlag(biz, false),
+      flaggedTotal: biz.filter((b) => b.flagged).length,
       title: 'Associated businesses', icon: 'storefront',
       onSelect: (id) => { state.partyId = id; renderPartyCards(); },
     });
     renderPartyCard(people, {
       list: ppl, selectedId: state.peopleId, menuHtml: menuByFlag(ppl, false),
+      flaggedTotal: ppl.filter((b) => b.flagged).length,
       title: 'People of interest', icon: 'person',
       onSelect: (id) => { state.peopleId = id; renderPartyCards(); },
     });
@@ -3220,6 +3234,10 @@ function renderPartyCards() {
       menuHtml: menuByFlag(list, false),
       typeTabs: inMenu ? '' : tabs,
       menuTabs: inMenu ? tabs : '',
+      /* every related party, not just the active type — a flagged person must
+         still register while the Businesses tab is the one showing */
+      flaggedTotal: parties.filter((b) => b.flagged).length,
+      flaggedSet: parties,
       title: 'Related parties', icon: 'groups',
       onSelect: (id) => { state.partyId = id; renderPartyCards(); },
     });
@@ -3230,6 +3248,7 @@ function renderPartyCards() {
   renderPartyCard(main, {
     list: parties, selectedId: state.partyId,
     menuHtml: menuByFlag(parties, true),
+    flaggedTotal: parties.filter((b) => b.flagged).length,
     title: 'Related parties', icon: 'groups',
     onSelect: (id) => { state.partyId = id; renderPartyCards(); },
   });

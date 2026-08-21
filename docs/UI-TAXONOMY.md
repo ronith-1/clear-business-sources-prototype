@@ -107,10 +107,11 @@ in-card drill-in: both cards are on screen at once. Variation is
 | `PARTY-CARD` | Related parties card | `.party-card` `#moduleParties` (`#modulePeople` = P2's second card) | `renderPartyCards()` |
 | `PARTY-ATTEMPT` | Attempt tab strip (shares `CARD-ATTEMPT-TABS`) | `.attempt-tabs` `.attempt-tab` | static markup |
 | `PARTY-TYPETABS` | Entity-type tab band on the card (P3) | `.party-type-tabs` `.party-type-tab` `.type-count` `[data-party-type-tabs]` | `typeTabsHtml(parties, false)` |
-| `PARTY-TYPEFLAG` | Flagged-count pill on a type tab | `.type-flag` + `.badge-review` / `.badge-fail` | `typeTabsHtml()` |
+| `PARTY-SELECTFLAG` | Flagged count on the closed dropdown, spanning every party the card covers | `.select-flag` + `.badge-review` / `.badge-fail` | `renderPartyCard()` |
+| `PARTY-TYPEFLAG` | Per-type flagged count on a tab | `.type-flag` + `.badge-review` / `.badge-fail` | `typeTabsHtml()` |
 | `PARTY-MENUTABS` | The same strip inside the dropdown (P4) | `.menu-type-tabs` `.party-type-tab.in-menu` | `typeTabsHtml(parties, true)` |
 | `PARTY-SELECT` | Party selector button (shows the selection, not the label) | `.party-select` `.party-select-name` `.party-caret` `[data-party-trigger]` | `renderPartyCard()` |
-| `PARTY-COUNTS` | Total only, e.g. "17 parties" | `.party-select-counts` | The flagged count lives on `PARTY-TYPEFLAG` and nowhere else |
+| `PARTY-COUNTS` | Total only, e.g. "17 parties" | `.party-select-counts` | Never carries a flagged count — that lives on the control itself, `PARTY-SELECTFLAG` |
 | `PARTY-MENU` | Party dropdown | `.overflow-menu.party-menu` `[data-party-menu]` | `menuByFlag()` / `menuByType()` |
 | `PARTY-ROW` | One party row | `.overflow-item .party-row` | `partyMenuRow()` |
 | `PARTY-ROW-ICON` | Type glyph (`storefront` / `person`) | `.party-type-icon` | `typeIcon()` |
