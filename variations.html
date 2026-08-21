@@ -42,6 +42,9 @@
 
   /* Borders */
   --color-border: #E6E6E6;
+  /* Figma node 14629:2955 (Table) -- detail-table container border and zebra tint */
+  --color-border-table: rgba(5,5,82,0.1);
+  --color-surface-table-row-alt: rgba(5,5,82,0.02);
 
   /* Status */
   --color-pass: #14804A;
@@ -308,12 +311,19 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 .party-select .party-type-icon { color: var(--color-text-secondary); }
 
 /* P3: entity type as its own tab level, between the attempt strip and the
-   selector. Same tab shape as the attempt tabs but no rule of its own, so the
-   two strips read as different levels rather than a doubled control. */
+   selector. It is a BAND, not a floating row -- full card width with its own
+   bottom rule, so it reads as a level of the card's chrome in its own right
+   rather than as controls sitting loose above the selector.
+
+   Active state is carried by colour and weight alone, with no per-tab
+   underline. The attempt strip directly above already uses an underline for
+   its active tab; repeating it here would render two visually identical
+   strips stacked, and the level distinction would be lost. */
 .party-type-tabs {
   display: flex;
-  gap: 20px;
-  padding: 4px 24px 0;
+  gap: 24px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .party-type-tabs:empty { display: none; }
@@ -325,23 +335,23 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
   border: none;
   background: transparent;
   font: var(--font-body2);
-  color: var(--color-text-secondary);
-  padding: 10px 2px;
-  border-bottom: 2px solid transparent;
+  color: var(--color-text-primary);
+  padding: 11px 2px;
   cursor: pointer;
 }
 
-.party-type-tab:hover { color: var(--color-text-primary); }
+.party-type-tab:hover { color: var(--color-brand-hover); }
 
 .party-type-tab.active {
   color: var(--color-brand-primary);
-  border-bottom-color: var(--color-brand-primary);
   font: var(--font-body2-medium);
 }
 
 .party-type-tab .material-symbols-rounded { font-size: 18px; }
 
 .party-type-tab .type-count { color: var(--color-text-tertiary); }
+
+.party-type-tab.in-menu { padding: 12px 2px; }
 
 .party-type-tab.active .type-count { color: var(--color-brand-primary); opacity: 0.7; }
 
@@ -425,7 +435,7 @@ body {
   font: 400 15px/1.6 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.page { max-width: 1440px; margin: 0 auto; padding: 56px 32px 96px; }
+.page { max-width: 1560px; margin: 0 auto; padding: 56px 32px 96px; }
 
 .masthead { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
 .eyebrow {
@@ -452,7 +462,7 @@ body {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
   gap: 24px;
   margin-top: 48px;
   align-items: start;
@@ -544,7 +554,7 @@ body {
 <div class="page">
   <header class="masthead">
     <p class="eyebrow">CLEAR Analysis &#183; Related parties</p>
-    <h1>Three ways to put a person in a list of businesses</h1>
+    <h1>Four ways to put a person in a list of businesses</h1>
     <p>CLEAR now returns three row shapes: a business with owners, a business whose owner it could not resolve, and a standalone person of interest. All three variations below carry the same data and the same card body &#8212; <em>only the menu differs</em>. Pick by looking.</p>
     <p class="constant">Held constant &#183; <b>17 related parties</b> &#8212; 14 businesses, 3 people &#183; <b>3 flagged</b> (2 businesses, 1 person)</p>
   </header>
@@ -562,7 +572,9 @@ body {
   
   
   <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">17 parties <span class="badge badge-review">3 flagged</span></span></div>
-  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (3)</p>
+  <div class="overflow-menu">
+    
+    <p class="menu-header"><span class="head-dot"></span>Flagged (3)</p>
     <button class="overflow-item" data-biz="marina">
       <span class="party-row">
         <span class="material-symbols-rounded party-type-icon">storefront</span>
@@ -783,7 +795,8 @@ body {
         <span class="result result-pass">Pass</span>
         <span class="material-symbols-rounded item-chevron">chevron_right</span>
       </span>
-    </button></div>
+    </button>
+  </div>
 </div></div>
   <div class="note">Flagged parties stay together at the top whatever their type &#8212; one scan answers &ldquo;what needs me?&rdquo;. The icons are <b>symmetric</b>: marking only people would imply people are the exception, and the mix varies application to application.</div>
 </article>
@@ -799,7 +812,9 @@ body {
   <p class="well-label">Card 1</p>
   
   <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
-  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
+  <div class="overflow-menu">
+    
+    <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
     <button class="overflow-item" data-biz="marina">
       <span class="party-row">
         
@@ -981,13 +996,16 @@ body {
         <span class="result result-pass">Pass</span>
         <span class="material-symbols-rounded item-chevron">chevron_right</span>
       </span>
-    </button></div>
+    </button>
+  </div>
 </div>
 <div class="well">
   <p class="well-label">Card 2</p>
   
   <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">person</span><span class="party-select-name">Lena Ostrowski</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">3 people <span class="badge badge-review">1 flagged</span></span></div>
-  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (1)</p>
+  <div class="overflow-menu">
+    
+    <p class="menu-header"><span class="head-dot"></span>Flagged (1)</p>
     <button class="overflow-item" data-biz="lena-ostrowski">
       <span class="party-row">
         
@@ -1026,7 +1044,8 @@ body {
         <span class="result result-pass">Pass</span>
         <span class="material-symbols-rounded item-chevron">chevron_right</span>
       </span>
-    </button></div>
+    </button>
+  </div>
 </div></div>
   <div class="note">Each list is homogeneous, so the body below never changes shape. But the flagged count <b>splits in two</b> &#8212; 2 flagged and 1 flagged, never 3 &#8212; and on a business-only application the second card disappears entirely.</div>
 </article>
@@ -1041,20 +1060,22 @@ body {
 <div class="well">
   
   <div class="party-type-tabs">
-      <button class="party-type-tab active" data-type="business">
+      <button class="party-type-tab  active" data-type="business">
         <span class="material-symbols-rounded">storefront</span>
         Businesses
         <span class="type-count">14</span>
         <span class="flag-dot dot-review" title="2 flagged"></span>
       </button>
-      <button class="party-type-tab " data-type="person">
+      <button class="party-type-tab  " data-type="person">
         <span class="material-symbols-rounded">person</span>
         People
         <span class="type-count">3</span>
         <span class="flag-dot dot-review" title="1 flagged"></span>
       </button></div>
   <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
-  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
+  <div class="overflow-menu">
+    
+    <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
     <button class="overflow-item" data-biz="marina">
       <span class="party-row">
         
@@ -1236,9 +1257,223 @@ body {
         <span class="result result-pass">Pass</span>
         <span class="material-symbols-rounded item-chevron">chevron_right</span>
       </span>
-    </button></div>
+    </button>
+  </div>
 </div></div>
   <div class="note">Type is answered before the menu opens, so the menu is free to group by flag again &mdash; P3 no longer trades the flag axis away. The dot on <b>People</b> says a person needs review without you opening anything. Cost: two controls where P1 has one, and a tab strip that persists whether or not you are switching type.</div>
+</article>
+    
+<article class="variation">
+  <header class="variation-head">
+    <p class="vkey">P4</p>
+    <h2>Tabs in menu</h2>
+    <p class="thesis">The same type tabs as P3, moved inside the dropdown. Identical filtering, identical dots.</p>
+  </header>
+  <div class="wells">
+<div class="well">
+  
+  
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
+  <div class="overflow-menu">
+    <div class="menu-type-tabs">
+      <button class="party-type-tab in-menu active" data-type="business">
+        <span class="material-symbols-rounded">storefront</span>
+        Businesses
+        <span class="type-count">14</span>
+        <span class="flag-dot dot-review" title="2 flagged"></span>
+      </button>
+      <button class="party-type-tab in-menu " data-type="person">
+        <span class="material-symbols-rounded">person</span>
+        People
+        <span class="type-count">3</span>
+        <span class="flag-dot dot-review" title="1 flagged"></span>
+      </button></div>
+    <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
+    <button class="overflow-item" data-biz="marina">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Marina Holdings LLC</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="coastal">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Coastal Freight Partners LLC</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (12)</p>
+    <button class="overflow-item" data-biz="pacific-crest">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Pacific Crest Catering LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="ridgeline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Ridgeline Property Group</span>
+          <div class="biz-relation">Priya Anand, Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="bayline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Bayline Logistics Inc</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="sundial">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Sundial Coffee Roasters LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="northgate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Northgate Auto Repair</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="emerald-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Emerald Bay Consulting</span>
+          <div class="biz-relation">Daniel Reyes, Ruth Vasquez</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="harbor-point">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Harbor Point Realty LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="twin-peaks">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Twin Peaks Web Services</span>
+          <div class="biz-relation">Ellis Nakamura</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="golden-gate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Golden Gate Textiles</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="cypress-lane">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Cypress Lane Bakery</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="redwood">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Redwood Analytics LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="mission-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Mission Bay Imports</span>
+          <div class="biz-relation">Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+  </div>
+</div></div>
+  <div class="note">The card keeps one control instead of two, and the tab strip only exists while you are actually choosing. Cost: the dots are <b>hidden until you open the menu</b> &mdash; the thing P3 surfaces for free is exactly what this variation puts behind a click.</div>
 </article>
   </div>
 
@@ -1248,6 +1483,10 @@ body {
       <div>
         <dt>Only one axis can be the grouping axis</dt>
         <dd>A flat menu groups by flag <b>or</b> by type, not both. P1 and P2 keep flag primary; P3 trades it for type. Whichever loses falls back to a per-row pill, which reads one row at a time instead of at a glance. So the question is not which looks better &#8212; it is <b>which question a reviewer opens this menu to answer</b>.</dd>
+      </div>
+      <div>
+        <dt>P3 and P4 are the same idea, priced differently</dt>
+        <dd>Both promote type out of the menu, so both let the menu group by flag. The only difference is whether the tab strip lives on the card or inside the dropdown &mdash; and that decides whether the flag dots are <b>always visible or only on open</b>. P3 pays a permanent strip to keep them visible; P4 keeps the card clean and hides them. If the dot is the point, it belongs where you do not have to click for it.</dd>
       </div>
       <div>
         <dt>P2's viability is a product question, not a design one</dt>

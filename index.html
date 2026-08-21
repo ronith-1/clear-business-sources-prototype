@@ -43,6 +43,9 @@
 
   /* Borders */
   --color-border: #E6E6E6;
+  /* Figma node 14629:2955 (Table) — detail-table container border and zebra tint */
+  --color-border-table: rgba(5,5,82,0.1);
+  --color-surface-table-row-alt: rgba(5,5,82,0.02);
 
   /* Status */
   --color-pass: #14804A;
@@ -613,7 +616,8 @@ body {
 
 .detail-table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--color-border);
+  /* Figma node 14629:2955: table border is rgba(5,5,82,0.1) */
+  border: 1px solid var(--color-border-table);
   border-radius: var(--radius-md);
 }
 .detail-table { border-collapse: collapse; width: 100%; min-width: 720px; }
@@ -634,7 +638,8 @@ body {
   padding: 14px 16px;
   vertical-align: top;
 }
-.detail-table tbody tr:nth-child(even) { background: var(--color-surface-z1); }
+/* Figma node 14629:2955: zebra row tint is rgba(5,5,82,0.02) */
+.detail-table tbody tr:nth-child(even) { background: var(--color-surface-table-row-alt); }
 .detail-table tbody tr:hover { background: var(--color-surface-z2); }
 
 .no-records {
@@ -902,12 +907,19 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 .party-meta .party-relation { color: var(--color-text-secondary); }
 
 /* P3: entity type as its own tab level, between the attempt strip and the
-   selector. Same tab shape as the attempt tabs but no rule of its own, so the
-   two strips read as different levels rather than a doubled control. */
+   selector. It is a BAND, not a floating row — full card width with its own
+   bottom rule, so it reads as a level of the card's chrome in its own right
+   rather than as controls sitting loose above the selector.
+
+   Active state is carried by colour and weight alone, with no per-tab
+   underline. The attempt strip directly above already uses an underline for
+   its active tab; repeating it here would render two visually identical
+   strips stacked, and the level distinction would be lost. */
 .party-type-tabs {
   display: flex;
-  gap: 20px;
-  padding: 4px 24px 0;
+  gap: 24px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--color-border);
 }
 .party-type-tabs:empty { display: none; }
 .party-type-tab {
@@ -917,19 +929,31 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
   border: none;
   background: transparent;
   font: var(--font-body2);
-  color: var(--color-text-secondary);
-  padding: 10px 2px;
-  border-bottom: 2px solid transparent;
+  color: var(--color-text-primary);
+  padding: 11px 2px;
   cursor: pointer;
 }
-.party-type-tab:hover { color: var(--color-text-primary); }
+.party-type-tab:hover { color: var(--color-brand-hover); }
 .party-type-tab.active {
   color: var(--color-brand-primary);
-  border-bottom-color: var(--color-brand-primary);
   font: var(--font-body2-medium);
 }
 .party-type-tab .material-symbols-rounded { font-size: 18px; }
 .party-type-tab .type-count { color: var(--color-text-tertiary); }
+
+/* P4: the same strip, inside the dropdown. Sticky so it survives scrolling a
+   long list, and on the menu's own white surface rather than the card's. */
+.menu-type-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 20px;
+  padding: 0 16px;
+  background: var(--color-surface-white);
+  border-bottom: 1px solid var(--color-border);
+}
+.party-type-tab.in-menu { padding: 12px 2px; }
 .party-type-tab.active .type-count { color: var(--color-brand-primary); opacity: 0.7; }
 /* The tab dot is the only flag signal at this level — there is no status pill
    on a tab — so it survives the Flag dot switch, which only suppresses dots
@@ -1863,9 +1887,10 @@ body.kyb-annotate .src-legend { display: flex; }
     <div class="opts">
       <button class="active" data-party-mode="typed">P1 · Typed rows</button>
       <button data-party-mode="split">P2 · Split cards</button>
-      <button data-party-mode="sectioned">P3 · Sectioned menu</button>
+      <button data-party-mode="sectioned">P3 · Type tabs</button>
+      <button data-party-mode="menutabs">P4 · Tabs in menu</button>
     </div>
-    <p class="proto-hint">How a person of interest is represented alongside businesses. P1: one list, a type icon per row, grouped by flag. P2: businesses and people as separate cards, each with its own selector. P3: one list, grouped by type instead of by flag.</p>
+    <p class="proto-hint">How a person of interest is represented alongside businesses. P1: one list, a type icon per row, grouped by flag. P2: businesses and people as separate cards, each with its own selector. P3: type as a tab band on the card, above the selector. P4: the same tabs, inside the dropdown. A tab carries a dot when its type holds flagged parties.</p>
   </div>
 
   <div class="proto-group">
@@ -2411,14 +2436,19 @@ const state = {
 
      'typed'     → P1: one card, one flag-grouped menu, a type icon per row
      'split'     → P2: two cards, businesses and people each with own selector
-     'sectioned' → P3: one card, menu grouped by type first, flag on the row */
+     'sectioned' → P3: type as a tab band above the selector
+     'menutabs'  → P4: same tabs, but inside the dropdown itself */
   partyMode: 'typed',
   /* The Related parties card supersedes the A-F in-card navigation. Those are
      parked behind this switch rather than deleted, so the comparison is still
      reachable if the card turns out to be the wrong direction (Q6). */
   legacyNav: false,
   partyId: null,       // selection in the main parties card
-  partyType: 'business', // P3 only: which entity-type tab is active
+  partyType: 'business', // P3/P4: which entity-type tab is active
+  /* P4 switches type from inside the open dropdown. That needs a full
+     re-render (the selection, counts, meta and body all change with it), so
+     the open state has to survive the re-render rather than being pure DOM. */
+  partyMenuOpen: false,
   peopleId: null,      // selection in P2's people card
   partyTabs: {},       // per-card input tab, keyed by card id
 };
@@ -2942,7 +2972,7 @@ function menuByType(list) {
    scroll to discover it. The dot surfaces that at the top level instead.
 
    The dot takes the worst status in the group, so a fail outranks a review. */
-function typeTabsHtml(parties) {
+function typeTabsHtml(parties, inMenu = false) {
   const groups = [
     { key: 'business', icon: 'storefront', label: 'Businesses', items: parties.filter((b) => !isPerson(b)) },
     { key: 'person',   icon: 'person',     label: 'People',     items: parties.filter(isPerson) },
@@ -2952,7 +2982,7 @@ function typeTabsHtml(parties) {
     const flagged = g.items.filter((b) => b.flagged);
     const worst = flagged.some((b) => b.status === 'fail') ? 'fail' : 'review';
     return `
-      <button class="party-type-tab ${g.key === state.partyType ? 'active' : ''}" data-type="${g.key}">
+      <button class="party-type-tab ${inMenu ? 'in-menu' : ''} ${g.key === state.partyType ? 'active' : ''}" data-type="${g.key}">
         <span class="material-symbols-rounded">${g.icon}</span>
         ${g.label}
         <span class="type-count">${g.items.length}</span>
@@ -2963,22 +2993,14 @@ function typeTabsHtml(parties) {
 
 /* Renders either card from a filtered list, so P2 costs no duplicated logic. */
 function renderPartyCard(cardEl, cfg) {
-  const { list, selectedId, onSelect, menuHtml, title, icon, typeTabs } = cfg;
+  const { list, selectedId, onSelect, menuHtml, title, icon, typeTabs, menuTabs } = cfg;
   if (!list.length) { cardEl.style.display = 'none'; return; }
   cardEl.style.display = '';
 
   cardEl.querySelector('[data-party-title]').textContent = title;
   cardEl.querySelector('[data-party-icon]').textContent = icon;
 
-  const tabsHost = cardEl.querySelector('[data-party-type-tabs]');
-  tabsHost.innerHTML = typeTabs || '';
-  tabsHost.querySelectorAll('.party-type-tab').forEach((tab) =>
-    tab.addEventListener('click', () => {
-      if (tab.dataset.type === state.partyType) return;
-      state.partyType = tab.dataset.type;
-      state.partyId = null;   // selection must move to a party of the new type
-      renderPartyCards();
-    }));
+  cardEl.querySelector('[data-party-type-tabs]').innerHTML = typeTabs || '';
 
   const current = list.find((b) => b.id === selectedId) || list[0];
   const flaggedCount = list.filter((b) => b.flagged).length;
@@ -2996,7 +3018,10 @@ function renderPartyCard(cardEl, cfg) {
       ${list.length} ${noun}
       ${flaggedCount ? `<span class="badge badge-review">${flaggedCount} flagged</span>` : ''}
     </span>
-    <div class="overflow-menu party-menu" data-party-menu>${menuHtml}</div>`;
+    <div class="overflow-menu party-menu" data-party-menu>
+      ${menuTabs ? `<div class="menu-type-tabs">${menuTabs}</div>` : ''}
+      <div class="menu-list">${menuHtml}</div>
+    </div>`;
 
   /* The standard attempt-meta line: run-level timestamp, then the two
      party-scoped values. Relationship lives here rather than in the row
@@ -3009,17 +3034,33 @@ function renderPartyCard(cardEl, cfg) {
 
   renderPartyBody(cardEl, current);
 
+  /* Switching type moves the selection to a party of the new type. Wired once
+     here so it behaves identically whether the tabs sit above the selector
+     (P3) or inside the dropdown (P4). */
+  cardEl.querySelectorAll('.party-type-tab').forEach((tab) =>
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (tab.dataset.type === state.partyType) return;
+      state.partyType = tab.dataset.type;
+      state.partyId = null;
+      renderPartyCards();
+    }));
+
   const trigger = selectRow.querySelector('[data-party-trigger]');
   const menu = selectRow.querySelector('[data-party-menu]');
+  /* P4 re-renders while the dropdown is open, so restore that state. */
+  if (menuTabs && state.partyMenuOpen) menu.classList.add('open');
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
     const wasOpen = menu.classList.contains('open');
     closeAllPartyMenus();
     menu.classList.toggle('open', !wasOpen);
+    state.partyMenuOpen = !wasOpen;
   });
   menu.querySelectorAll('.overflow-item').forEach((item) =>
     item.addEventListener('click', () => {
       menu.classList.remove('open');
+      state.partyMenuOpen = false;
       onSelect(item.dataset.biz);
     }));
 }
@@ -3068,6 +3109,7 @@ function renderPartyBody(cardEl, b) {
 
 function closeAllPartyMenus() {
   document.querySelectorAll('[data-party-menu]').forEach((m) => m.classList.remove('open'));
+  state.partyMenuOpen = false;
 }
 document.addEventListener('click', (e) => {
   if (!e.target.closest('[data-party-menu]') && !e.target.closest('[data-party-trigger]')) {
@@ -3105,11 +3147,16 @@ function renderPartyCards() {
 
   people.style.display = 'none';
 
-  /* P3: type is a tab level rather than a heading inside the menu. The menu
-     then lists only the active type — which lets it group by FLAG again, so
-     P3 no longer has to trade the flag axis away to answer "which are people".
-     The tabs answer that, and their dots say where the flagged ones are. */
-  if (state.partyMode === 'sectioned') {
+  /* P3 and P4: type is a tab level rather than a heading inside the menu. The
+     menu then lists only the active type — which lets it group by FLAG again,
+     so neither has to trade the flag axis away to answer "which are people".
+     The tabs answer that, and their dots say where the flagged ones are.
+
+     The two differ only in WHERE the strip lives: P3 puts it on the card as a
+     band above the selector, P4 puts it inside the dropdown. Behaviour,
+     filtering and dots are identical. */
+  if (state.partyMode === 'sectioned' || state.partyMode === 'menutabs') {
+    const inMenu = state.partyMode === 'menutabs';
     const wantPerson = state.partyType === 'person';
     let list = parties.filter((b) => isPerson(b) === wantPerson);
     if (!list.length) {          // e.g. an application with no people at all
@@ -3117,10 +3164,12 @@ function renderPartyCards() {
       list = parties.filter((b) => isPerson(b) === (state.partyType === 'person'));
     }
     if (!list.some((b) => b.id === state.partyId)) state.partyId = defaultPartyId(list);
+    const tabs = typeTabsHtml(parties, inMenu);
     renderPartyCard(main, {
       list, selectedId: state.partyId,
       menuHtml: menuByFlag(list, false),
-      typeTabs: typeTabsHtml(parties),
+      typeTabs: inMenu ? '' : tabs,
+      menuTabs: inMenu ? tabs : '',
       title: 'Related parties', icon: 'groups',
       onSelect: (id) => { state.partyId = id; renderPartyCards(); },
     });

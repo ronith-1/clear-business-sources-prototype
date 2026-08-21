@@ -44,7 +44,7 @@ All three modules use the same shell. **A change here hits all three** unless sc
 | `P-RESULT` | Result pill | `.result` + `.result-pass` / `.result-review` / `.result-fail` / `.result-muted` |
 | `P-BADGE` | Badge / chip | `.badge` + `.badge-pass` / `.badge-review` / `.badge-fail` / `.badge-processed` |
 | `P-FILES` | File upload chips | `.file-uploads` `.file-chip` `.file-type-tag` |
-| `P-TABLE` | Detail table | `.detail-table` inside `.detail-table-wrap` |
+| `P-TABLE` | Detail table | `.detail-table` inside `.detail-table-wrap`; colours from Figma node `14629:2955` via `--color-border-table` / `--color-surface-table-row-alt` |
 | `P-SHOWALL` | Show-all expander | `.show-all` `.sa-label`, rows marked `.extra` |
 | `P-OVERLINE` | Section label | `.hv-overline` |
 
@@ -106,7 +106,8 @@ in-card drill-in: both cards are on screen at once. Variation is
 |---|---|---|---|
 | `PARTY-CARD` | Related parties card | `.party-card` `#moduleParties` (`#modulePeople` = P2's second card) | `renderPartyCards()` |
 | `PARTY-ATTEMPT` | Attempt tab strip (shares `CARD-ATTEMPT-TABS`) | `.attempt-tabs` `.attempt-tab` | static markup |
-| `PARTY-TYPETABS` | Entity-type tab strip (P3 only) | `.party-type-tabs` `.party-type-tab` `.type-count` `[data-party-type-tabs]` | `typeTabsHtml()` |
+| `PARTY-TYPETABS` | Entity-type tab band on the card (P3) | `.party-type-tabs` `.party-type-tab` `.type-count` `[data-party-type-tabs]` | `typeTabsHtml(parties, false)` |
+| `PARTY-MENUTABS` | The same strip inside the dropdown (P4) | `.menu-type-tabs` `.party-type-tab.in-menu` | `typeTabsHtml(parties, true)` |
 | `PARTY-SELECT` | Party selector button (shows the selection, not the label) | `.party-select` `.party-select-name` `.party-caret` `[data-party-trigger]` | `renderPartyCard()` |
 | `PARTY-COUNTS` | "17 parties · 3 flagged" | `.party-select-counts` | |
 | `PARTY-MENU` | Party dropdown | `.overflow-menu.party-menu` `[data-party-menu]` | `menuByFlag()` / `menuByType()` |
@@ -121,7 +122,8 @@ Variations (`state.partyMode`, proto panel group `#groupPartyMode`):
 |---|---|---|
 | `typed` | P1 · Typed rows | One card, menu grouped by flag, type icon per row. Default. |
 | `split` | P2 · Split cards | Two cards — businesses and people — each with its own selector and counts. |
-| `sectioned` | P3 · Type tabs | One card, type promoted to a tab level (`state.partyType`); the menu lists only the active type and groups it by flag. A tab shows a `.flag-dot` when its type holds flagged parties. |
+| `sectioned` | P3 · Type tabs | One card, type promoted to a tab level (`state.partyType`); the menu lists only the active type and groups it by flag. A tab shows a `.flag-dot` when its type holds flagged parties. The strip is a full-width band with its own bottom rule, and marks its active tab by colour alone — the attempt strip above already uses an underline, and repeating it would flatten the two levels into one. |
+| `menutabs` | P4 · Tabs in menu | Identical filtering and dots to P3, with the strip moved inside the dropdown (sticky at its top). `state.partyMenuOpen` keeps the menu open across the re-render a tab switch triggers. |
 
 Row shapes: business + owners (subtext = owner names) · business with no
 resolved owner (no subtext) · person (no subtext, one input group, 12 output
