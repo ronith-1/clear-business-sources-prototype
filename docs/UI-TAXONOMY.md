@@ -18,6 +18,7 @@ Persistent shell around every module. Rarely changes.
 | `CHROME-TOPBAR-TABS` | Overview / Timeline / All Modules tabs | `.topbar-tabs` `.topbar-tab` | ~1418 |
 | `CHROME-PAGER` | "3/20 Applications" pager | `.pager` | ~1425 |
 | `CHROME-LEFTNAV` | Left nav panel | `.left-panel` `.nav-item` `.module-nav` | ~1437, CSS ~152 |
+| `CHROME-NAV-SUB` | Nested nav item ("CLEAR - Related Parties") | `.nav-item.nav-sub` `[data-nav-label]` | label + visibility synced by `syncPartyNav()` |
 | `CHROME-RIGHTPANEL` | Right metadata panel (assignee, status, comments) | `.right-panel` `.assignee-row` `.status-row` `.comment-box` | ~1609 |
 | `CHROME-LAYOUT` | 3-panel grid | `.layout` `.main-col` | CSS ~152 |
 

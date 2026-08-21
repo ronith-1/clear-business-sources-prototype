@@ -191,6 +191,15 @@ body {
   font: var(--font-body2-medium);
 }
 .nav-item.active .material-symbols-rounded { color: var(--color-brand-primary); }
+/* Indented, with a hairline stem, so it reads as belonging to the module above
+   rather than as a fourth module. */
+.nav-item.nav-sub {
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--color-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.nav-item.nav-sub .material-symbols-rounded { font-size: 16px; }
 
 /* Main column — module cards stacked in one scrolling view */
 .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
@@ -1618,6 +1627,11 @@ body.kyb-annotate .src-legend { display: flex; }
       <p class="hv-overline">Modules Used</p>
       <button class="nav-item module-nav active" data-module="moduleWebPresence"><span class="material-symbols-rounded">public</span> Web Presence</button>
       <button class="nav-item module-nav" data-module="moduleClear"><span class="material-symbols-rounded">policy</span> CLEAR Analysis</button>
+      <!-- Nested under CLEAR: these cards are its related-party output, not
+           modules of their own. Labels and visibility are synced from the
+           cards themselves, since P2 retitles and splits them. -->
+      <button class="nav-item module-nav nav-sub" data-module="moduleParties"><span class="material-symbols-rounded">groups</span> <span data-nav-label>CLEAR - Related Parties</span></button>
+      <button class="nav-item module-nav nav-sub" data-module="modulePeople" style="display:none"><span class="material-symbols-rounded">person</span> <span data-nav-label>CLEAR - People of Interest</span></button>
       <button class="nav-item module-nav" data-module="moduleKyb"><span class="material-symbols-rounded">verified</span> KYB Verification</button>
     </div>
   </aside>
@@ -3179,12 +3193,34 @@ document.addEventListener('click', (e) => {
   }
 });
 
+/* The nav mirrors the main column, so a card that is hidden or retitled has to
+   take its nav item with it. P2 splits and renames both cards, so the labels
+   are derived rather than fixed. */
+const NAV_LABELS = {
+  'Related parties': 'CLEAR - Related Parties',
+  'Associated businesses': 'CLEAR - Associated Businesses',
+  'People of interest': 'CLEAR - People of Interest',
+};
+function syncPartyNav() {
+  [['#moduleParties', 'moduleParties'], ['#modulePeople', 'modulePeople']].forEach(([sel, id]) => {
+    const card = $(sel);
+    const nav = document.querySelector(`.module-nav[data-module="${id}"]`);
+    if (!nav) return;
+    const hidden = card.style.display === 'none';
+    nav.style.display = hidden ? 'none' : '';
+    if (hidden) return;
+    const title = card.querySelector('[data-party-title]').textContent;
+    nav.querySelector('[data-nav-label]').textContent = NAV_LABELS[title] || `CLEAR - ${title}`;
+  });
+}
+
 function renderPartyCards() {
   const main = $('#moduleParties');
   const people = $('#modulePeople');
   if (state.legacyNav) {
     main.style.display = 'none';
     people.style.display = 'none';
+    syncPartyNav();
     return;
   }
   const parties = relatedParties();
@@ -3206,6 +3242,7 @@ function renderPartyCards() {
       title: 'People of interest', icon: 'person',
       onSelect: (id) => { state.peopleId = id; renderPartyCards(); },
     });
+    syncPartyNav();
     return;
   }
 
@@ -3241,6 +3278,7 @@ function renderPartyCards() {
       title: 'Related parties', icon: 'groups',
       onSelect: (id) => { state.partyId = id; renderPartyCards(); },
     });
+    syncPartyNav();
     return;
   }
 
@@ -3252,6 +3290,7 @@ function renderPartyCards() {
     title: 'Related parties', icon: 'groups',
     onSelect: (id) => { state.partyId = id; renderPartyCards(); },
   });
+  syncPartyNav();
 }
 
 function render() {
@@ -4242,12 +4281,28 @@ const moduleNavs = [...document.querySelectorAll('.module-nav')];
 const setActiveNav = (id) => moduleNavs.forEach(n =>
   n.classList.toggle('active', n.dataset.module === id));
 
+/* Smooth where the environment honours it, instant where it does not. Some
+   contexts silently ignore behavior:'smooth' and the nav then looks broken, so
+   this checks whether anything actually moved and jumps if not. Reduced-motion
+   users skip straight to the jump. */
+function scrollToCard(card) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { card.scrollIntoView({ block: 'start' }); return; }
+  const before = window.scrollY;
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => {
+    if (Math.abs(window.scrollY - before) < 2) card.scrollIntoView({ block: 'start' });
+  }, 120);
+}
+
 let navScrollLock = false;
 moduleNavs.forEach(nav =>
   nav.addEventListener('click', () => {
+    const card = document.getElementById(nav.dataset.module);
+    if (!card || !card.offsetParent) return;
     setActiveNav(nav.dataset.module);
     navScrollLock = true;
-    document.getElementById(nav.dataset.module).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToCard(card);
     setTimeout(() => { navScrollLock = false; }, 700);
   }));
 
@@ -4258,6 +4313,9 @@ window.addEventListener('scroll', () => {
   let current = moduleNavs[0]?.dataset.module;
   for (const nav of moduleNavs) {
     const card = document.getElementById(nav.dataset.module);
+    /* A display:none card measures 0,0 — always inside the trigger zone — so
+       it would latch the active state. Skip anything not laid out. */
+    if (!card || !card.offsetParent) continue;
     if (card.getBoundingClientRect().top <= window.innerHeight / 3) current = nav.dataset.module;
   }
   setActiveNav(current);
