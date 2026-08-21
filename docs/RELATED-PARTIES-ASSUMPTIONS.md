@@ -33,7 +33,7 @@ Built: all three person-representation variations, behind the proto panel
 | 2.1 | The **flag axis stays primary**: the menu groups Flagged / No flags, as today. Entity type is an *attribute of the row* (icon), not a grouping axis. | Inferred | Two grouping axes in one flat menu conflict; flag status is what drives reviewer work. |
 | 2.2 | The header count and the flagged badge span **both types** — "14" and "2 flagged" mean 14 related parties and 2 flagged parties, regardless of kind. | Inferred | If review queues are tracked separately per type, this is wrong. |
 | 2.3 | Relationship to the applicant (owner / frequent transactions / unknown) remains **metadata on the row**, not the organizing axis. Carried over from the 2026-07-22 decision, still pending PM confirmation. | Open (deferred) | See memory note `associated-businesses-grouping-decision`. |
-| 2.4 | The subtext under a row is the **owner name(s)** for businesses. For business-only rows it is absent (not "—", not "Unknown owner"). For person rows there is no owner concept at all. | Inferred | Ronith asked specifically for no-owner rows to render like the reference image, where absent subtext just closes the gap. |
+| 2.4 | The subtext under a row is the **owner name(s)** for businesses. A business CLEAR returned no owners for reads *"Could not detect owners"* in italic, in the subtext slot and again as an empty state in the inputs column. Person rows still render nothing — a person has no owners to fail to detect. | Confirmed (revised 2026-08-21) | **Reversed.** Originally absent entirely, matching the reference image. Ronith asked for the absence to be stated instead: silence cannot distinguish "none found" from "not looked for", which matters on an audit trail. |
 | 2.5 | Every related party — business or person — is still a **full peer**: own inputs, own output sections, own deep-dive drawer. | Confirmed (prior session) | Locked constraint from 2026-07-22. |
 | 2.6 | Volume stays 1–10 typical, up to ~30 max, now counting people. | Inferred | Carried from the earlier constraint; adding people may raise the ceiling. |
 
@@ -80,10 +80,12 @@ Built: all three person-representation variations, behind the proto panel
 | # | Assumption | Status | Notes |
 |---|---|---|---|
 | 7.1 | The three variations differ **only** in the selector/menu layer. Meta line, inputs, outputs and drawer are shared. | Confirmed (built) | Keeps the comparison honest — only the thing under test varies. |
-| 7.2 | **P1 typed** — one card, menu grouped by flag, type icon on every row. Default. | Built | Icons are symmetric: marking only people would imply people are the exception, which "varies wildly" contradicts. |
+| 7.2 | **P1 typed** — one card, menu grouped by flag, type icon on every row. | Built | Icons are symmetric: marking only people would imply people are the exception, which "varies wildly" contradicts. |
 | 7.3 | **P2 split** — separate business and people cards, each hiding when empty. | Built | Forces two flagged counts by construction (see §2.2 / PM Q5). |
 | 7.4 | **P3 sectioned** — one card, menu grouped by type, flag on the row pill. | Built | Trade observed in the prototype: a flagged *person* now sits below 14 business rows instead of at the top with the other flagged parties. |
 | 7.5 | The selector button shows the **selection**, not the control's name — the card title already labels it. | Confirmed | Departs from the reference image, which labelled the button because it had no card title above it. |
+| 7.6 | **P4 tabs-in-menu** — P3's type tabs moved inside the dropdown. | Built | |
+| 7.7 | **P4 is the chosen direction** and the prototype's default. P1–P3 stay switchable for comparison. | Confirmed 2026-08-21 | The card keeps one control instead of two. Trade accepted: the flagged-type dots are behind a click, where P3 showed them permanently. |
 
 ---
 

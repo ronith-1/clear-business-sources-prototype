@@ -38,13 +38,16 @@
   --color-surface-white: #FFFFFF;
   --color-surface-z1: #F5F6F8;
   --color-surface-z2: #F8F9FE;
-  --color-surface-table-header: #F2F2F2;
 
   /* Borders */
   --color-border: #E6E6E6;
-  /* Figma node 14629:2955 (Table) -- detail-table container border and zebra tint */
-  --color-border-table: rgba(5,5,82,0.1);
-  --color-surface-table-row-alt: rgba(5,5,82,0.02);
+  /* Figma node 14629:2955. A shared row-list surface treatment -- a blue-tinted
+     neutral family, unlike the grey neutrals above. Used by the output list
+     (which is what the node actually depicts) and by the deep-dive tables, so
+     the two read as the same component family. */
+  --color-border-row-list: rgba(5,5,82,0.1);
+  --color-surface-row-alt: rgba(5,5,82,0.02);
+  --color-surface-row-head: rgba(5,5,82,0.04);
 
   /* Status */
   --color-pass: #14804A;
@@ -374,6 +377,12 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 
 body.hide-subtext .biz-relation { display: none; }
 
+/* Absence stated, not implied. Italic separates it from the owner names it
+   stands in for -- it is the UI talking, not data. */
+.biz-relation.owner-empty { font-style: italic; }
+
+.input-empty .material-symbols-rounded { font-size: 18px; color: var(--color-text-tertiary); }
+
 .error-banner .material-symbols-rounded { color: var(--color-fail); flex-shrink: 0; }
 
 .result-muted { color: var(--color-text-disabled); }
@@ -483,6 +492,7 @@ body {
   letter-spacing: 0.1em;
   color: var(--page-accent);
 }
+.variation:has(.vkey:not(:only-child)) { outline: none; }
 .variation-head h2 {
   font: 600 19px/1.25 'Inter', system-ui, sans-serif;
   letter-spacing: -0.014em;
@@ -560,6 +570,219 @@ body {
   </header>
 
   <div class="grid">
+    
+<article class="variation">
+  <header class="variation-head">
+    <p class="vkey">P4 &middot; CHOSEN</p>
+    <h2>Tabs in menu</h2>
+    <p class="thesis">Type tabs live inside the dropdown. A tab carries a dot when its type holds flagged parties.</p>
+  </header>
+  <div class="wells">
+<div class="well">
+  
+  
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
+  <div class="overflow-menu">
+    <div class="menu-type-tabs">
+      <button class="party-type-tab in-menu active" data-type="business">
+        <span class="material-symbols-rounded">storefront</span>
+        Businesses
+        <span class="type-count">14</span>
+        <span class="flag-dot dot-review" title="2 flagged"></span>
+      </button>
+      <button class="party-type-tab in-menu " data-type="person">
+        <span class="material-symbols-rounded">person</span>
+        People
+        <span class="type-count">3</span>
+        <span class="flag-dot dot-review" title="1 flagged"></span>
+      </button></div>
+    <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
+    <button class="overflow-item" data-biz="marina">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Marina Holdings LLC</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="coastal">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Coastal Freight Partners LLC</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (12)</p>
+    <button class="overflow-item" data-biz="pacific-crest">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Pacific Crest Catering LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="ridgeline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Ridgeline Property Group</span>
+          <div class="biz-relation">Priya Anand, Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="bayline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Bayline Logistics Inc</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="sundial">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Sundial Coffee Roasters LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="northgate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Northgate Auto Repair</span>
+          <div class="biz-relation owner-empty">Could not detect owners</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="emerald-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Emerald Bay Consulting</span>
+          <div class="biz-relation">Daniel Reyes, Ruth Vasquez</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="harbor-point">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Harbor Point Realty LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="twin-peaks">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Twin Peaks Web Services</span>
+          <div class="biz-relation">Ellis Nakamura</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="golden-gate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Golden Gate Textiles</span>
+          <div class="biz-relation owner-empty">Could not detect owners</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="cypress-lane">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Cypress Lane Bakery</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="redwood">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Redwood Analytics LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="mission-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Mission Bay Imports</span>
+          <div class="biz-relation">Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+  </div>
+</div></div>
+  <div class="note">The card keeps <b>one control</b> instead of two, and the tab strip only exists while you are actually choosing. Accepted cost: the dots are hidden until you open the menu &mdash; what P3 surfaces for free, this puts behind a click.</div>
+</article>
     
 <article class="variation">
   <header class="variation-head">
@@ -671,7 +894,7 @@ body {
         <span class="material-symbols-rounded party-type-icon">storefront</span>
         <span>
           <span class="biz-name">Northgate Auto Repair</span>
-          
+          <div class="biz-relation owner-empty">Could not detect owners</div>
         </span>
       </span>
       <span class="item-end">
@@ -723,7 +946,7 @@ body {
         <span class="material-symbols-rounded party-type-icon">storefront</span>
         <span>
           <span class="biz-name">Golden Gate Textiles</span>
-          
+          <div class="biz-relation owner-empty">Could not detect owners</div>
         </span>
       </span>
       <span class="item-end">
@@ -898,7 +1121,7 @@ body {
         
         <span>
           <span class="biz-name">Northgate Auto Repair</span>
-          
+          <div class="biz-relation owner-empty">Could not detect owners</div>
         </span>
       </span>
       <span class="item-end">
@@ -950,7 +1173,7 @@ body {
         
         <span>
           <span class="biz-name">Golden Gate Textiles</span>
-          
+          <div class="biz-relation owner-empty">Could not detect owners</div>
         </span>
       </span>
       <span class="item-end">
@@ -1159,7 +1382,7 @@ body {
         
         <span>
           <span class="biz-name">Northgate Auto Repair</span>
-          
+          <div class="biz-relation owner-empty">Could not detect owners</div>
         </span>
       </span>
       <span class="item-end">
@@ -1211,7 +1434,7 @@ body {
         
         <span>
           <span class="biz-name">Golden Gate Textiles</span>
-          
+          <div class="biz-relation owner-empty">Could not detect owners</div>
         </span>
       </span>
       <span class="item-end">
@@ -1260,220 +1483,7 @@ body {
     </button>
   </div>
 </div></div>
-  <div class="note">Type is answered before the menu opens, so the menu is free to group by flag again &mdash; P3 no longer trades the flag axis away. The dot on <b>People</b> says a person needs review without you opening anything. Cost: two controls where P1 has one, and a tab strip that persists whether or not you are switching type.</div>
-</article>
-    
-<article class="variation">
-  <header class="variation-head">
-    <p class="vkey">P4</p>
-    <h2>Tabs in menu</h2>
-    <p class="thesis">The same type tabs as P3, moved inside the dropdown. Identical filtering, identical dots.</p>
-  </header>
-  <div class="wells">
-<div class="well">
-  
-  
-  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
-  <div class="overflow-menu">
-    <div class="menu-type-tabs">
-      <button class="party-type-tab in-menu active" data-type="business">
-        <span class="material-symbols-rounded">storefront</span>
-        Businesses
-        <span class="type-count">14</span>
-        <span class="flag-dot dot-review" title="2 flagged"></span>
-      </button>
-      <button class="party-type-tab in-menu " data-type="person">
-        <span class="material-symbols-rounded">person</span>
-        People
-        <span class="type-count">3</span>
-        <span class="flag-dot dot-review" title="1 flagged"></span>
-      </button></div>
-    <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
-    <button class="overflow-item" data-biz="marina">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name"><span class="flag-dot dot-review"></span>Marina Holdings LLC</span>
-          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-review">Review</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="coastal">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name"><span class="flag-dot dot-review"></span>Coastal Freight Partners LLC</span>
-          <div class="biz-relation">Marcus Webb</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-review">Review</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (12)</p>
-    <button class="overflow-item" data-biz="pacific-crest">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Pacific Crest Catering LLC</span>
-          <div class="biz-relation">Daniel Reyes</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="ridgeline">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Ridgeline Property Group</span>
-          <div class="biz-relation">Priya Anand, Tomas Ferreira</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="bayline">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Bayline Logistics Inc</span>
-          <div class="biz-relation">Marcus Webb</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="sundial">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Sundial Coffee Roasters LLC</span>
-          <div class="biz-relation">Priya Anand</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="northgate">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Northgate Auto Repair</span>
-          
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="emerald-bay">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Emerald Bay Consulting</span>
-          <div class="biz-relation">Daniel Reyes, Ruth Vasquez</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="harbor-point">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Harbor Point Realty LLC</span>
-          <div class="biz-relation">Priya Anand</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="twin-peaks">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Twin Peaks Web Services</span>
-          <div class="biz-relation">Ellis Nakamura</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="golden-gate">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Golden Gate Textiles</span>
-          
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="cypress-lane">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Cypress Lane Bakery</span>
-          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="redwood">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Redwood Analytics LLC</span>
-          <div class="biz-relation">Daniel Reyes</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-    <button class="overflow-item" data-biz="mission-bay">
-      <span class="party-row">
-        
-        <span>
-          <span class="biz-name">Mission Bay Imports</span>
-          <div class="biz-relation">Tomas Ferreira</div>
-        </span>
-      </span>
-      <span class="item-end">
-        <span class="result result-pass">Pass</span>
-        <span class="material-symbols-rounded item-chevron">chevron_right</span>
-      </span>
-    </button>
-  </div>
-</div></div>
-  <div class="note">The card keeps one control instead of two, and the tab strip only exists while you are actually choosing. Cost: the dots are <b>hidden until you open the menu</b> &mdash; the thing P3 surfaces for free is exactly what this variation puts behind a click.</div>
+  <div class="note">Same behaviour as P4, strip moved out onto the card. The dot on <b>People</b> says a person needs review <b>without you opening anything</b> &mdash; that is what the permanent strip buys. Cost: two controls, and a band that persists whether or not you are switching type.</div>
 </article>
   </div>
 
@@ -1486,7 +1496,7 @@ body {
       </div>
       <div>
         <dt>P3 and P4 are the same idea, priced differently</dt>
-        <dd>Both promote type out of the menu, so both let the menu group by flag. The only difference is whether the tab strip lives on the card or inside the dropdown &mdash; and that decides whether the flag dots are <b>always visible or only on open</b>. P3 pays a permanent strip to keep them visible; P4 keeps the card clean and hides them. If the dot is the point, it belongs where you do not have to click for it.</dd>
+        <dd>Both promote type out of the menu, so both let the menu group by flag. The only difference is whether the tab strip lives on the card or inside the dropdown &mdash; and that decides whether the flag dots are <b>always visible or only on open</b>. P3 pays a permanent strip to keep them visible; P4 keeps the card to one control and hides them. <b>P4 was chosen</b>, so the dots-behind-a-click cost is accepted; if flagged people turn out to be missed in testing, P3 is the fix and it is one toggle away.</dd>
       </div>
       <div>
         <dt>P2's viability is a product question, not a design one</dt>

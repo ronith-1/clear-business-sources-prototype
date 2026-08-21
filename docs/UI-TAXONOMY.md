@@ -123,10 +123,12 @@ Variations (`state.partyMode`, proto panel group `#groupPartyMode`):
 | `typed` | P1 · Typed rows | One card, menu grouped by flag, type icon per row. Default. |
 | `split` | P2 · Split cards | Two cards — businesses and people — each with its own selector and counts. |
 | `sectioned` | P3 · Type tabs | One card, type promoted to a tab level (`state.partyType`); the menu lists only the active type and groups it by flag. A tab shows a `.flag-dot` when its type holds flagged parties. The strip is a full-width band with its own bottom rule, and marks its active tab by colour alone — the attempt strip above already uses an underline, and repeating it would flatten the two levels into one. |
-| `menutabs` | P4 · Tabs in menu | Identical filtering and dots to P3, with the strip moved inside the dropdown (sticky at its top). `state.partyMenuOpen` keeps the menu open across the re-render a tab switch triggers. |
+| `menutabs` | **P4 · Tabs in menu — the default.** | Identical filtering and dots to P3, with the strip moved inside the dropdown (sticky at its top). `state.partyMenuOpen` keeps the menu open across the re-render a tab switch triggers. |
 
 Row shapes: business + owners (subtext = owner names) · business with no
-resolved owner (no subtext) · person (no subtext, one input group, 12 output
+resolved owner (subtext and an inputs-column empty state both read
+`NO_OWNERS_TEXT`, hook `.owner-empty` / `.input-empty`) · person (no subtext —
+a person has no owners to fail to detect — one input group, and 12 output
 sections instead of 18). See `BUSINESS_ONLY_SECTIONS`.
 
 Card order is the same as every other module card, with the selector inserted:

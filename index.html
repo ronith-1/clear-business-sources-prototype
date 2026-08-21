@@ -1143,6 +1143,23 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 /* Owner subtext under a business name — toggled globally from the panel */
 .biz-relation { font: var(--font-secondary); color: var(--color-text-tertiary); margin-top: 2px; }
 body.hide-subtext .biz-relation { display: none; }
+/* Absence stated, not implied. Italic separates it from the owner names it
+   stands in for — it is the UI talking, not data. */
+.biz-relation.owner-empty { font-style: italic; }
+
+/* Owner empty state in the inputs column */
+.input-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  font: var(--font-body2);
+  color: var(--color-text-secondary);
+}
+.input-empty .material-symbols-rounded { font-size: 18px; color: var(--color-text-tertiary); }
 /* =====================================================================
    KYB Verification module (second card in the main column)
    ===================================================================== */
@@ -1740,6 +1757,7 @@ body.kyb-annotate .src-legend { display: flex; }
         <p class="hv-overline">Inputs</p>
         <div class="input-tabs" data-party-input-tabs></div>
         <div class="kv-table" data-party-input-kv></div>
+        <div class="input-empty" data-party-input-empty style="display:none"></div>
       </section>
       <section class="io-col">
         <p class="hv-overline">Output</p>
@@ -1772,6 +1790,7 @@ body.kyb-annotate .src-legend { display: flex; }
         <p class="hv-overline">Inputs</p>
         <div class="input-tabs" data-party-input-tabs></div>
         <div class="kv-table" data-party-input-kv></div>
+        <div class="input-empty" data-party-input-empty style="display:none"></div>
       </section>
       <section class="io-col">
         <p class="hv-overline">Output</p>
@@ -1892,12 +1911,12 @@ body.kyb-annotate .src-legend { display: flex; }
   <div class="proto-group" id="groupPartyMode">
     <p>Related parties</p>
     <div class="opts">
-      <button class="active" data-party-mode="typed">P1 · Typed rows</button>
+      <button class="active" data-party-mode="menutabs">P4 · Tabs in menu</button>
+      <button data-party-mode="typed">P1 · Typed rows</button>
       <button data-party-mode="split">P2 · Split cards</button>
       <button data-party-mode="sectioned">P3 · Type tabs</button>
-      <button data-party-mode="menutabs">P4 · Tabs in menu</button>
     </div>
-    <p class="proto-hint">How a person of interest is represented alongside businesses. P1: one list, a type icon per row, grouped by flag. P2: businesses and people as separate cards, each with its own selector. P3: type as a tab band on the card, above the selector. P4: the same tabs, inside the dropdown. A tab carries a dot when its type holds flagged parties.</p>
+    <p class="proto-hint"><b>P4 is the current direction.</b> How a person of interest is represented alongside businesses. P4: type tabs inside the dropdown, a dot on a tab when its type holds flagged parties. P1: one list, a type icon per row, grouped by flag. P2: businesses and people as separate cards, each with its own selector. P3: P4's tabs, moved out onto the card as a band above the selector.</p>
   </div>
 
   <div class="proto-group">
@@ -2445,7 +2464,7 @@ const state = {
      'split'     → P2: two cards, businesses and people each with own selector
      'sectioned' → P3: type as a tab band above the selector
      'menutabs'  → P4: same tabs, but inside the dropdown itself */
-  partyMode: 'typed',
+  partyMode: 'menutabs',
   /* The Related parties card supersedes the A-F in-card navigation. Those are
      parked behind this switch rather than deleted, so the comparison is still
      reachable if the card turns out to be the wrong direction (Q6). */
@@ -2484,18 +2503,25 @@ function isOnScreen(b) {
   return b.primary || b.flagged || state.tempTabs.includes(b.id);
 }
 /* The subtext slot holds THE INDIVIDUALS ATTACHED TO THIS PARTY. A business
-   with owners lists them. A business whose owner CLEAR could not resolve, and a
-   person (who has no attached individuals by definition), render nothing at all
-   — the row closes up.
+   with owners lists them. A business CLEAR returned no owners for says so
+   explicitly — silence there is ambiguous, because a reviewer cannot tell
+   "none found" apart from "not looked for". A person renders nothing: they
+   have no owners to fail to detect, so the empty state would be a category
+   error rather than a finding.
 
    Deliberately NOT reused for "relationship" on person rows: the slot means one
-   thing and is sometimes empty, rather than meaning two things row to row.
-   Relationship lives on the party card's meta line, where every party shows it.
+   thing, rather than meaning two things row to row. Relationship lives on the
+   party card's meta line, where every party shows it.
 
    The panel's Owner subtext switch hides this with a class on <body>. */
+const NO_OWNERS_TEXT = 'Could not detect owners';
+
 function ownerLine(b) {
-  if (!b.owners || !b.owners.length) return '';
-  return `<div class="biz-relation">${b.owners.join(', ')}</div>`;
+  if (b.owners && b.owners.length) {
+    return `<div class="biz-relation">${b.owners.join(', ')}</div>`;
+  }
+  if (isPerson(b)) return '';
+  return `<div class="biz-relation owner-empty">${NO_OWNERS_TEXT}</div>`;
 }
 
 const isPerson = (b) => b.kind === 'person';
@@ -3103,6 +3129,17 @@ function renderPartyBody(cardEl, b) {
         <span class="k">${k}</span>
         <span class="v ${v === '-' ? 'empty' : ''}">${v}</span>
       </div>`).join('');
+
+  /* A business with no owners has no Owner tabs, so the inputs column silently
+     shows business fields and nothing else. Without this, "CLEAR returned no
+     owners" is indistinguishable from a rendering bug. Persons are excluded —
+     a single Person group is their complete input, not a missing one. */
+  const emptyEl = cardEl.querySelector('[data-party-input-empty]');
+  const ownerless = !isPerson(b) && !(b.owners && b.owners.length);
+  emptyEl.innerHTML = ownerless
+    ? `<span class="material-symbols-rounded">person_off</span>${NO_OWNERS_TEXT}`
+    : '';
+  emptyEl.style.display = ownerless ? '' : 'none';
 
   const out = cardEl.querySelector('[data-party-output]');
   out.innerHTML = b.sections.map((sec) => `
