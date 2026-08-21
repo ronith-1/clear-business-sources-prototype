@@ -880,14 +880,12 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
   white-space: nowrap;
 }
 .party-select .party-caret { font-size: 18px; color: var(--color-text-tertiary); flex-shrink: 0; }
+/* Total only. The flagged count lives on the type tabs and nowhere else —
+   carrying it here too stated the same number twice, a few pixels apart. */
 .party-select-counts {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font: var(--font-body2);
   color: var(--color-text-tertiary);
 }
-.party-select-counts .badge { margin-left: 0; }
 
 /* Type icon. Rendered on EVERY row, not only people — marking one type as the
    exception would be a lie when the mix varies application to application. */
@@ -3048,7 +3046,6 @@ function renderPartyCard(cardEl, cfg) {
   cardEl.querySelector('[data-party-type-tabs]').innerHTML = typeTabs || '';
 
   const current = list.find((b) => b.id === selectedId) || list[0];
-  const flaggedCount = list.filter((b) => b.flagged).length;
   const noun = list.every(isPerson) ? 'people' : list.some(isPerson) ? 'parties' : 'businesses';
 
   /* The button carries the selection; the card title carries the label. */
@@ -3059,10 +3056,7 @@ function renderPartyCard(cardEl, cfg) {
       <span class="party-select-name">${current.name}</span>
       <span class="material-symbols-rounded party-caret">expand_more</span>
     </button>
-    <span class="party-select-counts">
-      ${list.length} ${noun}
-      ${flaggedCount ? `<span class="badge badge-review">${flaggedCount} flagged</span>` : ''}
-    </span>
+    <span class="party-select-counts">${list.length} ${noun}</span>
     <div class="overflow-menu party-menu" data-party-menu>
       ${menuTabs ? `<div class="menu-type-tabs">${menuTabs}</div>` : ''}
       <div class="menu-list">${menuHtml}</div>

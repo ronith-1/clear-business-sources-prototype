@@ -110,7 +110,7 @@ in-card drill-in: both cards are on screen at once. Variation is
 | `PARTY-TYPEFLAG` | Flagged-count pill on a type tab | `.type-flag` + `.badge-review` / `.badge-fail` | `typeTabsHtml()` |
 | `PARTY-MENUTABS` | The same strip inside the dropdown (P4) | `.menu-type-tabs` `.party-type-tab.in-menu` | `typeTabsHtml(parties, true)` |
 | `PARTY-SELECT` | Party selector button (shows the selection, not the label) | `.party-select` `.party-select-name` `.party-caret` `[data-party-trigger]` | `renderPartyCard()` |
-| `PARTY-COUNTS` | "17 parties · 3 flagged" | `.party-select-counts` | |
+| `PARTY-COUNTS` | Total only, e.g. "17 parties" | `.party-select-counts` | The flagged count lives on `PARTY-TYPEFLAG` and nowhere else |
 | `PARTY-MENU` | Party dropdown | `.overflow-menu.party-menu` `[data-party-menu]` | `menuByFlag()` / `menuByType()` |
 | `PARTY-ROW` | One party row | `.overflow-item .party-row` | `partyMenuRow()` |
 | `PARTY-ROW-ICON` | Type glyph (`storefront` / `person`) | `.party-type-icon` | `typeIcon()` |
