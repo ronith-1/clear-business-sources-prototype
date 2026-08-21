@@ -894,11 +894,47 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 .overflow-item .party-row > span { min-width: 0; }
 .party-select .party-type-icon { color: var(--color-text-secondary); }
 
-/* Meta line under the selector: relationship + status, shown for every party
-   regardless of type, so the card keeps its shape as you switch between a
-   business and a person. */
+/* Meta line: the standard attempt-meta component, carrying the run-level
+   timestamp plus the two party-scoped values (relationship, status). It sits
+   BELOW the selector because two of its three values describe the selected
+   party. No bottom rule — the attempt-tabs strip above already separates the
+   card's chrome from its body, exactly as it does on the CLEAR card. */
 .party-meta .party-relation { color: var(--color-text-secondary); }
-.party-card .party-meta { border-bottom: 1px solid var(--color-border); }
+
+/* P3: entity type as its own tab level, between the attempt strip and the
+   selector. Same tab shape as the attempt tabs but no rule of its own, so the
+   two strips read as different levels rather than a doubled control. */
+.party-type-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 4px 24px 0;
+}
+.party-type-tabs:empty { display: none; }
+.party-type-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  font: var(--font-body2);
+  color: var(--color-text-secondary);
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.party-type-tab:hover { color: var(--color-text-primary); }
+.party-type-tab.active {
+  color: var(--color-brand-primary);
+  border-bottom-color: var(--color-brand-primary);
+  font: var(--font-body2-medium);
+}
+.party-type-tab .material-symbols-rounded { font-size: 18px; }
+.party-type-tab .type-count { color: var(--color-text-tertiary); }
+.party-type-tab.active .type-count { color: var(--color-brand-primary); opacity: 0.7; }
+/* The tab dot is the only flag signal at this level — there is no status pill
+   on a tab — so it survives the Flag dot switch, which only suppresses dots
+   that duplicate a pill sitting right beside them. */
+.party-type-tab .flag-dot { width: 7px; height: 7px; }
 
 /* P3 type headers reuse the flag-group header styling but carry a type glyph. */
 .menu-header .type-icon {
@@ -1654,6 +1690,18 @@ body.kyb-annotate .src-legend { display: flex; }
       <div class="module-icon"><span class="material-symbols-rounded" data-party-icon>groups</span></div>
       <h2 class="module-title" data-party-title>Related parties</h2>
     </div>
+
+    <!-- Attempt level. Same component every module card uses: the attempt is a
+         property of the CLEAR run, so it sits above the party selector. -->
+    <div class="attempt-tabs">
+      <button class="attempt-tab active">
+        <span class="material-symbols-rounded check-icon">check_circle</span> 1st attempt
+      </button>
+    </div>
+
+    <!-- P3 only: entity type as a tab level. Empty in P1/P2. -->
+    <div class="party-type-tabs" data-party-type-tabs></div>
+
     <div class="party-select-row" data-party-select></div>
     <div class="attempt-meta party-meta" data-party-meta></div>
     <div class="module-body" data-party-body>
@@ -1674,6 +1722,18 @@ body.kyb-annotate .src-legend { display: flex; }
       <div class="module-icon"><span class="material-symbols-rounded" data-party-icon>person</span></div>
       <h2 class="module-title" data-party-title>People of interest</h2>
     </div>
+
+    <!-- Attempt level. Same component every module card uses: the attempt is a
+         property of the CLEAR run, so it sits above the party selector. -->
+    <div class="attempt-tabs">
+      <button class="attempt-tab active">
+        <span class="material-symbols-rounded check-icon">check_circle</span> 1st attempt
+      </button>
+    </div>
+
+    <!-- P3 only: entity type as a tab level. Empty in P1/P2. -->
+    <div class="party-type-tabs" data-party-type-tabs></div>
+
     <div class="party-select-row" data-party-select></div>
     <div class="attempt-meta party-meta" data-party-meta></div>
     <div class="module-body" data-party-body>
@@ -2358,6 +2418,7 @@ const state = {
      reachable if the card turns out to be the wrong direction (Q6). */
   legacyNav: false,
   partyId: null,       // selection in the main parties card
+  partyType: 'business', // P3 only: which entity-type tab is active
   peopleId: null,      // selection in P2's people card
   partyTabs: {},       // per-card input tab, keyed by card id
 };
@@ -2875,14 +2936,49 @@ function menuByType(list) {
        + (ppl.length ? typeHead('person', 'People', ppl.length) + ppl.map((b) => partyMenuRow(b, false)).join('') : '');
 }
 
+/* P3's type tab strip. A tab carries a dot when its type contains flagged
+   parties — which is what fixes P3's original cost: with type as the menu's
+   grouping axis, a flagged person sat below every business row and you had to
+   scroll to discover it. The dot surfaces that at the top level instead.
+
+   The dot takes the worst status in the group, so a fail outranks a review. */
+function typeTabsHtml(parties) {
+  const groups = [
+    { key: 'business', icon: 'storefront', label: 'Businesses', items: parties.filter((b) => !isPerson(b)) },
+    { key: 'person',   icon: 'person',     label: 'People',     items: parties.filter(isPerson) },
+  ].filter((g) => g.items.length);
+
+  return groups.map((g) => {
+    const flagged = g.items.filter((b) => b.flagged);
+    const worst = flagged.some((b) => b.status === 'fail') ? 'fail' : 'review';
+    return `
+      <button class="party-type-tab ${g.key === state.partyType ? 'active' : ''}" data-type="${g.key}">
+        <span class="material-symbols-rounded">${g.icon}</span>
+        ${g.label}
+        <span class="type-count">${g.items.length}</span>
+        ${flagged.length ? `<span class="flag-dot dot-${worst}" title="${flagged.length} flagged"></span>` : ''}
+      </button>`;
+  }).join('');
+}
+
 /* Renders either card from a filtered list, so P2 costs no duplicated logic. */
 function renderPartyCard(cardEl, cfg) {
-  const { list, selectedId, onSelect, menuHtml, title, icon } = cfg;
+  const { list, selectedId, onSelect, menuHtml, title, icon, typeTabs } = cfg;
   if (!list.length) { cardEl.style.display = 'none'; return; }
   cardEl.style.display = '';
 
   cardEl.querySelector('[data-party-title]').textContent = title;
   cardEl.querySelector('[data-party-icon]').textContent = icon;
+
+  const tabsHost = cardEl.querySelector('[data-party-type-tabs]');
+  tabsHost.innerHTML = typeTabs || '';
+  tabsHost.querySelectorAll('.party-type-tab').forEach((tab) =>
+    tab.addEventListener('click', () => {
+      if (tab.dataset.type === state.partyType) return;
+      state.partyType = tab.dataset.type;
+      state.partyId = null;   // selection must move to a party of the new type
+      renderPartyCards();
+    }));
 
   const current = list.find((b) => b.id === selectedId) || list[0];
   const flaggedCount = list.filter((b) => b.flagged).length;
@@ -2902,10 +2998,13 @@ function renderPartyCard(cardEl, cfg) {
     </span>
     <div class="overflow-menu party-menu" data-party-menu>${menuHtml}</div>`;
 
-  /* Relationship lives here, not in the row subtext — every party has one,
-     whatever its type, so the card keeps its shape as you switch. */
+  /* The standard attempt-meta line: run-level timestamp, then the two
+     party-scoped values. Relationship lives here rather than in the row
+     subtext — every party has one whatever its type, so the card keeps its
+     shape as you switch between a business and a person. */
   cardEl.querySelector('[data-party-meta]').innerHTML = `
-    <span class="party-relation">${current.relation || '—'}</span>
+    <span><span class="label">Attempted at:</span> <span class="value">11:17 pm, Feb 27, 2025</span></span>
+    <span><span class="label">Relationship:</span> <span class="party-relation">${current.relation || '—'}</span></span>
     <span><span class="label">Status:</span> <span class="badge ${badgeClass[current.status]}">${statusLabel[current.status]}</span></span>`;
 
   renderPartyBody(cardEl, current);
@@ -3005,10 +3104,33 @@ function renderPartyCards() {
   }
 
   people.style.display = 'none';
+
+  /* P3: type is a tab level rather than a heading inside the menu. The menu
+     then lists only the active type — which lets it group by FLAG again, so
+     P3 no longer has to trade the flag axis away to answer "which are people".
+     The tabs answer that, and their dots say where the flagged ones are. */
+  if (state.partyMode === 'sectioned') {
+    const wantPerson = state.partyType === 'person';
+    let list = parties.filter((b) => isPerson(b) === wantPerson);
+    if (!list.length) {          // e.g. an application with no people at all
+      state.partyType = wantPerson ? 'business' : 'person';
+      list = parties.filter((b) => isPerson(b) === (state.partyType === 'person'));
+    }
+    if (!list.some((b) => b.id === state.partyId)) state.partyId = defaultPartyId(list);
+    renderPartyCard(main, {
+      list, selectedId: state.partyId,
+      menuHtml: menuByFlag(list, false),
+      typeTabs: typeTabsHtml(parties),
+      title: 'Related parties', icon: 'groups',
+      onSelect: (id) => { state.partyId = id; renderPartyCards(); },
+    });
+    return;
+  }
+
   if (!parties.some((b) => b.id === state.partyId)) state.partyId = defaultPartyId(parties);
   renderPartyCard(main, {
     list: parties, selectedId: state.partyId,
-    menuHtml: state.partyMode === 'sectioned' ? menuByType(parties) : menuByFlag(parties, true),
+    menuHtml: menuByFlag(parties, true),
     title: 'Related parties', icon: 'groups',
     onSelect: (id) => { state.partyId = id; renderPartyCards(); },
   });

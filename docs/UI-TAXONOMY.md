@@ -105,12 +105,14 @@ in-card drill-in: both cards are on screen at once. Variation is
 | ID | Name | CSS hook | Render fn |
 |---|---|---|---|
 | `PARTY-CARD` | Related parties card | `.party-card` `#moduleParties` (`#modulePeople` = P2's second card) | `renderPartyCards()` |
+| `PARTY-ATTEMPT` | Attempt tab strip (shares `CARD-ATTEMPT-TABS`) | `.attempt-tabs` `.attempt-tab` | static markup |
+| `PARTY-TYPETABS` | Entity-type tab strip (P3 only) | `.party-type-tabs` `.party-type-tab` `.type-count` `[data-party-type-tabs]` | `typeTabsHtml()` |
 | `PARTY-SELECT` | Party selector button (shows the selection, not the label) | `.party-select` `.party-select-name` `.party-caret` `[data-party-trigger]` | `renderPartyCard()` |
 | `PARTY-COUNTS` | "17 parties · 3 flagged" | `.party-select-counts` | |
 | `PARTY-MENU` | Party dropdown | `.overflow-menu.party-menu` `[data-party-menu]` | `menuByFlag()` / `menuByType()` |
 | `PARTY-ROW` | One party row | `.overflow-item .party-row` | `partyMenuRow()` |
 | `PARTY-ROW-ICON` | Type glyph (`storefront` / `person`) | `.party-type-icon` | `typeIcon()` |
-| `PARTY-META` | Relationship + status line under the selector | `.party-meta` `.party-relation` | `renderPartyCard()` |
+| `PARTY-META` | Attempted-at + relationship + status line (shares `CARD-ATTEMPT-META`) | `.attempt-meta.party-meta` `.party-relation` | `renderPartyCard()` |
 | `PARTY-BODY` | Inputs \| Outputs body | `[data-party-input-tabs]` `[data-party-input-kv]` `[data-party-output]` | `renderPartyBody()` |
 
 Variations (`state.partyMode`, proto panel group `#groupPartyMode`):
@@ -119,11 +121,18 @@ Variations (`state.partyMode`, proto panel group `#groupPartyMode`):
 |---|---|---|
 | `typed` | P1 · Typed rows | One card, menu grouped by flag, type icon per row. Default. |
 | `split` | P2 · Split cards | Two cards — businesses and people — each with its own selector and counts. |
-| `sectioned` | P3 · Sectioned menu | One card, menu grouped by type, flag carried by the row pill. |
+| `sectioned` | P3 · Type tabs | One card, type promoted to a tab level (`state.partyType`); the menu lists only the active type and groups it by flag. A tab shows a `.flag-dot` when its type holds flagged parties. |
 
 Row shapes: business + owners (subtext = owner names) · business with no
 resolved owner (no subtext) · person (no subtext, one input group, 12 output
 sections instead of 18). See `BUSINESS_ONLY_SECTIONS`.
+
+Card order is the same as every other module card, with the selector inserted:
+header → attempt tabs → (P3: type tabs) → selector → attempt meta → body. The
+meta sits *below* the selector because two of its three values are party-scoped.
+
+`docs/RELATED-PARTIES-VARIATIONS` is published as a side-by-side comparison
+built from these same render functions.
 
 ---
 

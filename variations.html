@@ -1,0 +1,1273 @@
+<title>Related Parties Variations</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+/* ============================================================
+   PRODUCT CSS -- lifted verbatim from index.html so the specimens
+   below are the real components, not a re-drawing of them.
+   ============================================================ */
+:root {
+  /* Typography */
+  --font-family: 'Inter', sans-serif;
+  --font-h1: 600 24px/32px var(--font-family);
+  --font-h2: 600 20px/28px var(--font-family);
+  --font-h3: 600 16px/24px var(--font-family);
+  --font-body-large: 400 16px/24px var(--font-family);
+  --font-body1-heavy: 600 14px/20px var(--font-family);
+  --font-body1: 400 14px/20px var(--font-family);
+  --font-body2-medium: 600 13px/18px var(--font-family);
+  --font-body2: 400 13px/18px var(--font-family);
+  --font-secondary: 400 12px/16px var(--font-family);
+  --font-label: 400 12px/16px var(--font-family);
+  --font-overline: 600 11px/14px var(--font-family);
+
+  /* Text colours */
+  --color-text-title: #171C26;
+  --color-text-primary: #333333;
+  --color-text-secondary: #616161;
+  --color-text-tertiary: #A2A0A0;
+  --color-text-disabled: #A8ACB4;
+
+  /* Brand */
+  --color-brand-primary: #553EF1;
+  --color-brand-hover: #2A24B0;
+  --color-brand-text: #443EC1;
+
+  /* Surfaces */
+  --color-surface-white: #FFFFFF;
+  --color-surface-z1: #F5F6F8;
+  --color-surface-z2: #F8F9FE;
+  --color-surface-table-header: #F2F2F2;
+
+  /* Borders */
+  --color-border: #E6E6E6;
+
+  /* Status */
+  --color-pass: #14804A;
+  --color-fail: #C83532;
+  --review-text: #9A4524;
+  --review-bg: #FFF5DC;
+  --pass-bg: #E6F9F3;
+  --pass-badge-text: #006644;
+  --fail-bg: #F9E9E5;
+  --fail-badge-text: #BF2600;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-dropdown: 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-modal: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+.nav-item .material-symbols-rounded { font-size: 18px; color: var(--color-text-secondary); }
+
+.nav-item.active .material-symbols-rounded { color: var(--color-brand-primary); }
+
+.entity-tab .flag-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-fail); flex-shrink: 0;
+}
+
+.entity-tab .close-tab .material-symbols-rounded { font-size: 14px; }
+
+.overflow-btn .material-symbols-rounded { font-size: 16px; }
+
+/* Overflow dropdown menu */
+.overflow-menu {
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
+  background: var(--color-surface-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.overflow-menu.open { display: block; }
+
+.overflow-menu .menu-header {
+  font: var(--font-overline);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+  padding: 12px 16px 8px;
+}
+
+.overflow-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.overflow-item:hover { background: var(--color-surface-z2); }
+
+.overflow-item .biz-name { font: var(--font-body2); color: var(--color-text-primary); }
+
+.overflow-item .result { font: var(--font-body2-medium); flex-shrink: 0; }
+
+.overflow-item .item-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.overflow-item .item-chevron {
+  font-size: 18px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font: var(--font-body2);
+}
+
+.badge-pass { background: var(--pass-bg); color: var(--pass-badge-text); }
+
+.badge-review { background: var(--review-bg); color: var(--review-text); }
+
+.badge-fail { background: var(--fail-bg); color: var(--fail-badge-text); }
+
+.badge-processed { background: #EDEEF1; color: var(--color-text-secondary); }
+
+.input-tab .material-symbols-rounded { font-size: 16px; }
+
+.output-row .result { font: var(--font-body2-medium); flex-shrink: 0; }
+
+.result-pass { color: var(--color-pass); }
+
+.result-review { color: var(--review-text); }
+
+.result-fail { color: var(--color-fail); }
+
+.drawer-title .material-symbols-rounded { font-size: 18px; color: var(--color-text-tertiary); cursor: pointer; }
+
+.flag-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-fail); flex-shrink: 0;
+}
+
+.detail-section-header .material-symbols-rounded { color: var(--color-text-primary); transition: transform 0.2s ease; }
+
+.detail-section.collapsed .detail-section-header .material-symbols-rounded { transform: rotate(-90deg); }
+
+.no-records .material-symbols-rounded { color: var(--color-pass); font-variation-settings: 'FILL' 1; }
+
+.triage-row .biz-name { font: var(--font-body2); color: var(--color-text-primary); }
+
+.triage-row .result { font: var(--font-body2-medium); margin-left: auto; flex-shrink: 0; }
+
+.triage-group-label {
+  font: var(--font-overline);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+  padding: 12px 16px 4px;
+}
+
+.triage-row.active .biz-name {
+  font: var(--font-body2-medium);
+  color: var(--color-brand-primary);
+}
+
+/* Inline display beat the hide rule, so the menu dot is styled here */
+.overflow-item .biz-name .flag-dot {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* A flagged business's dot takes its own status colour -- a review-status
+   business was showing a fail-red dot beside an amber tag. */
+.flag-dot.dot-review { background: var(--review-text); }
+
+.flag-dot.dot-fail { background: var(--color-fail); }
+
+/* Toggled from the panel. Scoped to business dots -- the drawer's
+   section-level flags are a different signal and stay put. */
+body.hide-flag-dot .entity-tab .flag-dot,
+body.hide-flag-dot .overflow-item .flag-dot,
+body.hide-flag-dot .triage-chip .flag-dot,
+body.hide-flag-dot .triage-row .flag-dot { display: none; }
+
+.assoc-btn .badge { margin-left: 2px; }
+
+/* Group headings carry the status marker */
+.menu-header, .triage-group-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.head-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-fail); flex-shrink: 0;
+}
+
+.head-icon {
+  font-size: 14px;
+  color: var(--color-pass);
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  flex-shrink: 0;
+}
+
+.overflow-menu .menu-header + .overflow-item { border-top: none; }
+
+/* ---- Related parties card ---- */
+/* The selector row is the card's own control strip. It is position:relative so
+   the shared .overflow-menu can anchor inside it exactly as it does in the
+   entity strip. */
+.party-select-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 0;
+  flex-wrap: wrap;
+}
+
+/* The button shows the SELECTION, not the control's name -- the card title
+   already says "Related parties", so repeating it inside the most prominent
+   control would spend it on a word the header just said. */
+.party-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 260px;
+  max-width: 420px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-white);
+  border-radius: var(--radius-md);
+  font: var(--font-body2-medium);
+  color: var(--color-text-primary);
+  padding: 8px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.party-select:hover { background: var(--color-surface-z2); }
+
+.party-select .party-select-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.party-select .party-caret { font-size: 18px; color: var(--color-text-tertiary); flex-shrink: 0; }
+
+.party-select-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--font-body2);
+  color: var(--color-text-tertiary);
+}
+
+.party-select-counts .badge { margin-left: 0; }
+
+/* Type icon. Rendered on EVERY row, not only people -- marking one type as the
+   exception would be a lie when the mix varies application to application. */
+.party-type-icon {
+  font-size: 18px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.overflow-item .party-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.overflow-item .party-row .party-type-icon { margin-top: 1px; }
+
+.overflow-item .party-row > span { min-width: 0; }
+
+.party-select .party-type-icon { color: var(--color-text-secondary); }
+
+/* P3: entity type as its own tab level, between the attempt strip and the
+   selector. Same tab shape as the attempt tabs but no rule of its own, so the
+   two strips read as different levels rather than a doubled control. */
+.party-type-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 4px 24px 0;
+}
+
+.party-type-tabs:empty { display: none; }
+
+.party-type-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  font: var(--font-body2);
+  color: var(--color-text-secondary);
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.party-type-tab:hover { color: var(--color-text-primary); }
+
+.party-type-tab.active {
+  color: var(--color-brand-primary);
+  border-bottom-color: var(--color-brand-primary);
+  font: var(--font-body2-medium);
+}
+
+.party-type-tab .material-symbols-rounded { font-size: 18px; }
+
+.party-type-tab .type-count { color: var(--color-text-tertiary); }
+
+.party-type-tab.active .type-count { color: var(--color-brand-primary); opacity: 0.7; }
+
+/* The tab dot is the only flag signal at this level -- there is no status pill
+   on a tab -- so it survives the Flag dot switch, which only suppresses dots
+   that duplicate a pill sitting right beside them. */
+.party-type-tab .flag-dot { width: 7px; height: 7px; }
+
+/* P3 type headers reuse the flag-group header styling but carry a type glyph. */
+.menu-header .type-icon {
+  font-size: 15px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.panel-btn .material-symbols-rounded { font-size: 18px; }
+
+/* Owner subtext under a business name -- toggled globally from the panel */
+.biz-relation { font: var(--font-secondary); color: var(--color-text-tertiary); margin-top: 2px; }
+
+body.hide-subtext .biz-relation { display: none; }
+
+.error-banner .material-symbols-rounded { color: var(--color-fail); flex-shrink: 0; }
+
+.result-muted { color: var(--color-text-disabled); }
+
+.source-group-header .material-symbols-rounded { font-size: 18px; color: var(--color-text-secondary); }
+
+.ext-link .material-symbols-rounded { font-size: 16px; }
+
+.show-all .material-symbols-rounded { font-size: 18px; transition: transform 0.2s ease; }
+
+.show-all.open .material-symbols-rounded { transform: rotate(90deg); }
+
+.kyb-check-section .detail-section-header .badge { margin-left: 4px; }
+
+/* Neutral variant of .no-records -- the base one carries a green check */
+.no-records.neutral .material-symbols-rounded {
+  color: var(--color-text-secondary);
+  font-variation-settings: 'FILL' 0;
+}
+
+/* ============================================================
+   PAGE CHROME
+   The annotation layer. Themed; the specimens are not (see below).
+   ============================================================ */
+:root {
+  --page-bg: #EDEDF1;
+  --page-panel: #FFFFFF;
+  --page-ink: #171C26;
+  --page-muted: #5A5A66;
+  --page-rule: #DCDCE3;
+  --page-accent: #553EF1;
+  --page-well: #F4F4F7;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page-bg: #131317;
+    --page-panel: #1C1C22;
+    --page-ink: #E9E9EF;
+    --page-muted: #9A9AA8;
+    --page-rule: #2C2C35;
+    --page-accent: #A79BFF;
+    --page-well: #23232B;
+  }
+}
+:root[data-theme="dark"] {
+  --page-bg: #131317;
+  --page-panel: #1C1C22;
+  --page-ink: #E9E9EF;
+  --page-muted: #9A9AA8;
+  --page-rule: #2C2C35;
+  --page-accent: #A79BFF;
+  --page-well: #23232B;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--page-ink);
+  font: 400 15px/1.6 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1440px; margin: 0 auto; padding: 56px 32px 96px; }
+
+.masthead { display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
+.eyebrow {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--page-accent);
+}
+.masthead h1 {
+  font: 600 34px/1.15 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.021em;
+  text-wrap: balance;
+  color: var(--page-ink);
+}
+.masthead p { color: var(--page-muted); }
+.masthead .constant {
+  font: 400 13px/1.6 var(--mono);
+  color: var(--page-muted);
+  border-left: 2px solid var(--page-rule);
+  padding-left: 14px;
+  margin-top: 6px;
+}
+.masthead .constant b { color: var(--page-ink); font-weight: 500; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+  align-items: start;
+}
+@media (max-width: 1180px) { .grid { grid-template-columns: 1fr; max-width: 480px; } }
+
+.variation {
+  background: var(--page-panel);
+  border: 1px solid var(--page-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.variation-head { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 7px; }
+.vkey {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--page-accent);
+}
+.variation-head h2 {
+  font: 600 19px/1.25 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.014em;
+  color: var(--page-ink);
+}
+.thesis { font-size: 13.5px; line-height: 1.55; color: var(--page-muted); }
+
+/* The specimen well stays light in both themes on purpose: the product it
+   shows is a light-mode application, and re-colouring it for a dark page
+   would make the comparison a lie. Treat it as a lightbox. */
+.wells {
+  background: var(--page-well);
+  border-top: 1px solid var(--page-rule);
+  border-bottom: 1px solid var(--page-rule);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+/* The app ships with the flag-dot switch OFF (body.hide-flag-dot), so the
+   specimens hide it too. Leaving it on would give P3 a second flag signal it
+   does not actually have, and flatter it in the comparison. */
+.wells .overflow-item .flag-dot { display: none; }
+.well { background: #F5F6F8; border-radius: 8px; padding: 16px; }
+.well-label {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7A7A85;
+  margin-bottom: 12px;
+}
+.control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+/* the strip carries card padding in the app; the well supplies its own */
+.well .party-type-tabs { padding: 0 0 10px; border-bottom: 1px solid var(--color-border); margin-bottom: 14px; }
+.control .party-select { cursor: default; }
+
+.note {
+  padding: 18px 22px 22px;
+  font: 400 13px/1.65 var(--mono);
+  color: var(--page-muted);
+}
+.note b { color: var(--page-ink); font-weight: 500; }
+
+.findings { margin-top: 56px; border-top: 1px solid var(--page-rule); padding-top: 32px; }
+.findings h2 {
+  font: 600 20px/1.2 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.014em;
+  margin-bottom: 20px;
+}
+.findings dl { display: grid; gap: 22px; max-width: 76ch; }
+.findings dt {
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--page-accent);
+  margin-bottom: 5px;
+}
+.findings dd { color: var(--page-muted); font-size: 14.5px; line-height: 1.65; }
+.findings dd b { color: var(--page-ink); font-weight: 600; }
+.colophon {
+  margin-top: 48px; padding-top: 20px;
+  border-top: 1px solid var(--page-rule);
+  font: 400 12px/1.7 var(--mono);
+  color: var(--page-muted);
+}
+.colophon code { color: var(--page-ink); }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <p class="eyebrow">CLEAR Analysis &#183; Related parties</p>
+    <h1>Three ways to put a person in a list of businesses</h1>
+    <p>CLEAR now returns three row shapes: a business with owners, a business whose owner it could not resolve, and a standalone person of interest. All three variations below carry the same data and the same card body &#8212; <em>only the menu differs</em>. Pick by looking.</p>
+    <p class="constant">Held constant &#183; <b>17 related parties</b> &#8212; 14 businesses, 3 people &#183; <b>3 flagged</b> (2 businesses, 1 person)</p>
+  </header>
+
+  <div class="grid">
+    
+<article class="variation">
+  <header class="variation-head">
+    <p class="vkey">P1</p>
+    <h2>Typed rows</h2>
+    <p class="thesis">One card. The menu groups by flag status, as it does today. Type becomes a glyph on every row.</p>
+  </header>
+  <div class="wells">
+<div class="well">
+  
+  
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">17 parties <span class="badge badge-review">3 flagged</span></span></div>
+  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (3)</p>
+    <button class="overflow-item" data-biz="marina">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Marina Holdings LLC</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="coastal">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Coastal Freight Partners LLC</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="lena-ostrowski">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">person</span>
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Lena Ostrowski</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (14)</p>
+    <button class="overflow-item" data-biz="pacific-crest">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Pacific Crest Catering LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="ridgeline">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Ridgeline Property Group</span>
+          <div class="biz-relation">Priya Anand, Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="bayline">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Bayline Logistics Inc</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="sundial">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Sundial Coffee Roasters LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="northgate">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Northgate Auto Repair</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="emerald-bay">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Emerald Bay Consulting</span>
+          <div class="biz-relation">Daniel Reyes, Ruth Vasquez</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="harbor-point">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Harbor Point Realty LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="twin-peaks">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Twin Peaks Web Services</span>
+          <div class="biz-relation">Ellis Nakamura</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="golden-gate">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Golden Gate Textiles</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="cypress-lane">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Cypress Lane Bakery</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="redwood">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Redwood Analytics LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="mission-bay">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">storefront</span>
+        <span>
+          <span class="biz-name">Mission Bay Imports</span>
+          <div class="biz-relation">Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="victor-ramsay">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">person</span>
+        <span>
+          <span class="biz-name">Victor Ramsay</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="nadia-haddad">
+      <span class="party-row">
+        <span class="material-symbols-rounded party-type-icon">person</span>
+        <span>
+          <span class="biz-name">Nadia Haddad</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button></div>
+</div></div>
+  <div class="note">Flagged parties stay together at the top whatever their type &#8212; one scan answers &ldquo;what needs me?&rdquo;. The icons are <b>symmetric</b>: marking only people would imply people are the exception, and the mix varies application to application.</div>
+</article>
+    
+<article class="variation">
+  <header class="variation-head">
+    <p class="vkey">P2</p>
+    <h2>Split cards</h2>
+    <p class="thesis">Businesses and people become separate cards, each with its own selector and its own counts. Either hides when empty.</p>
+  </header>
+  <div class="wells">
+<div class="well">
+  <p class="well-label">Card 1</p>
+  
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
+  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
+    <button class="overflow-item" data-biz="marina">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Marina Holdings LLC</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="coastal">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Coastal Freight Partners LLC</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (12)</p>
+    <button class="overflow-item" data-biz="pacific-crest">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Pacific Crest Catering LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="ridgeline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Ridgeline Property Group</span>
+          <div class="biz-relation">Priya Anand, Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="bayline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Bayline Logistics Inc</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="sundial">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Sundial Coffee Roasters LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="northgate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Northgate Auto Repair</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="emerald-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Emerald Bay Consulting</span>
+          <div class="biz-relation">Daniel Reyes, Ruth Vasquez</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="harbor-point">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Harbor Point Realty LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="twin-peaks">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Twin Peaks Web Services</span>
+          <div class="biz-relation">Ellis Nakamura</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="golden-gate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Golden Gate Textiles</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="cypress-lane">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Cypress Lane Bakery</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="redwood">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Redwood Analytics LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="mission-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Mission Bay Imports</span>
+          <div class="biz-relation">Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button></div>
+</div>
+<div class="well">
+  <p class="well-label">Card 2</p>
+  
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">person</span><span class="party-select-name">Lena Ostrowski</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">3 people <span class="badge badge-review">1 flagged</span></span></div>
+  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (1)</p>
+    <button class="overflow-item" data-biz="lena-ostrowski">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Lena Ostrowski</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (2)</p>
+    <button class="overflow-item" data-biz="victor-ramsay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Victor Ramsay</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="nadia-haddad">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Nadia Haddad</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button></div>
+</div></div>
+  <div class="note">Each list is homogeneous, so the body below never changes shape. But the flagged count <b>splits in two</b> &#8212; 2 flagged and 1 flagged, never 3 &#8212; and on a business-only application the second card disappears entirely.</div>
+</article>
+    
+<article class="variation">
+  <header class="variation-head">
+    <p class="vkey">P3</p>
+    <h2>Type tabs</h2>
+    <p class="thesis">One card. Type is promoted out of the menu into a tab level, and a tab carries a dot when its type holds flagged parties.</p>
+  </header>
+  <div class="wells">
+<div class="well">
+  
+  <div class="party-type-tabs">
+      <button class="party-type-tab active" data-type="business">
+        <span class="material-symbols-rounded">storefront</span>
+        Businesses
+        <span class="type-count">14</span>
+        <span class="flag-dot dot-review" title="2 flagged"></span>
+      </button>
+      <button class="party-type-tab " data-type="person">
+        <span class="material-symbols-rounded">person</span>
+        People
+        <span class="type-count">3</span>
+        <span class="flag-dot dot-review" title="1 flagged"></span>
+      </button></div>
+  <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
+  <div class="overflow-menu"><p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
+    <button class="overflow-item" data-biz="marina">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Marina Holdings LLC</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="coastal">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name"><span class="flag-dot dot-review"></span>Coastal Freight Partners LLC</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-review">Review</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button><p class="menu-header"><span class="material-symbols-rounded head-icon">check_circle</span>No flags (12)</p>
+    <button class="overflow-item" data-biz="pacific-crest">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Pacific Crest Catering LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="ridgeline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Ridgeline Property Group</span>
+          <div class="biz-relation">Priya Anand, Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="bayline">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Bayline Logistics Inc</span>
+          <div class="biz-relation">Marcus Webb</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="sundial">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Sundial Coffee Roasters LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="northgate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Northgate Auto Repair</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="emerald-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Emerald Bay Consulting</span>
+          <div class="biz-relation">Daniel Reyes, Ruth Vasquez</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="harbor-point">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Harbor Point Realty LLC</span>
+          <div class="biz-relation">Priya Anand</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="twin-peaks">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Twin Peaks Web Services</span>
+          <div class="biz-relation">Ellis Nakamura</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="golden-gate">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Golden Gate Textiles</span>
+          
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="cypress-lane">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Cypress Lane Bakery</span>
+          <div class="biz-relation">Priya Anand, Grace Okonkwo</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="redwood">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Redwood Analytics LLC</span>
+          <div class="biz-relation">Daniel Reyes</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button>
+    <button class="overflow-item" data-biz="mission-bay">
+      <span class="party-row">
+        
+        <span>
+          <span class="biz-name">Mission Bay Imports</span>
+          <div class="biz-relation">Tomas Ferreira</div>
+        </span>
+      </span>
+      <span class="item-end">
+        <span class="result result-pass">Pass</span>
+        <span class="material-symbols-rounded item-chevron">chevron_right</span>
+      </span>
+    </button></div>
+</div></div>
+  <div class="note">Type is answered before the menu opens, so the menu is free to group by flag again &mdash; P3 no longer trades the flag axis away. The dot on <b>People</b> says a person needs review without you opening anything. Cost: two controls where P1 has one, and a tab strip that persists whether or not you are switching type.</div>
+</article>
+  </div>
+
+  <section class="findings">
+    <h2>What the comparison actually turns on</h2>
+    <dl>
+      <div>
+        <dt>Only one axis can be the grouping axis</dt>
+        <dd>A flat menu groups by flag <b>or</b> by type, not both. P1 and P2 keep flag primary; P3 trades it for type. Whichever loses falls back to a per-row pill, which reads one row at a time instead of at a glance. So the question is not which looks better &#8212; it is <b>which question a reviewer opens this menu to answer</b>.</dd>
+      </div>
+      <div>
+        <dt>P2's viability is a product question, not a design one</dt>
+        <dd>Splitting the cards splits the count by construction. If businesses and people are one review queue, P2 is wrong on principle regardless of how it looks. That is <b>open question 5</b> for the PM.</dd>
+      </div>
+      <div>
+        <dt>The subtext rule is shared by all three</dt>
+        <dd>The slot under a name holds <b>the individuals attached to this party</b> &#8212; owners for a business, nothing for an owner-less business, nothing for a person. One meaning, sometimes empty. Northgate Auto Repair and Golden Gate Textiles show the empty case; the rows simply close up. Relationship was deliberately kept out of this slot and lives on the card's meta line instead, so the same line never means two different things row to row.</dd>
+      </div>
+      <div>
+        <dt>Everything below the menu is identical</dt>
+        <dd>Meta line, inputs, outputs and the deep-dive drawer are shared code across all three. A person gets one input group instead of tabs, and 12 output sections instead of 18 &#8212; but that is true in every variation, so it is not part of this choice. <b>Which 12</b> is still a placeholder awaiting a domain answer.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <p class="colophon">
+    Specimens are the real components &#8212; markup generated by calling <code>menuByFlag()</code> and <code>menuByType()</code> from <code>index.html</code>, styled with CSS lifted verbatim from the same file. Not a redrawing.<br>
+    Branch <code>related-parties-card</code> &#183; switch live variations in the prototype under Prototype &#8594; Related parties.<br>
+    The specimen wells stay light in dark mode on purpose: the application is light-mode, and recolouring it here would misrepresent it.<br>
+    Flag dots are hidden, matching the prototype's shipped default &mdash; the status pill already carries it.
+  </p>
+</div>
