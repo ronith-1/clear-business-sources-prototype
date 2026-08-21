@@ -947,6 +947,14 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 }
 .party-type-tab .material-symbols-rounded { font-size: 18px; }
 .party-type-tab .type-count { color: var(--color-text-tertiary); }
+/* Flagged count, in the status tag's own colours so it reads as the same
+   signal as the Review/Fail tags on the rows below. Tightened from the default
+   .badge — a tab is a denser context than a row. */
+.party-type-tab .type-flag {
+  font: var(--font-secondary);
+  padding: 1px 7px;
+  line-height: 16px;
+}
 
 /* P4: the same strip, inside the dropdown. Sticky so it survives scrolling a
    long list, and on the menu's own white surface rather than the card's. */
@@ -2999,12 +3007,16 @@ function menuByType(list) {
        + (ppl.length ? typeHead('person', 'People', ppl.length) + ppl.map((b) => partyMenuRow(b, false)).join('') : '');
 }
 
-/* P3's type tab strip. A tab carries a dot when its type contains flagged
-   parties — which is what fixes P3's original cost: with type as the menu's
-   grouping axis, a flagged person sat below every business row and you had to
-   scroll to discover it. The dot surfaces that at the top level instead.
+/* The type tab strip, shared by P3 (on the card) and P4 (in the dropdown).
 
-   The dot takes the worst status in the group, so a fail outranks a review. */
+   A tab carries a COUNT PILL when its type contains flagged parties — which is
+   what fixes P3/P4's original cost: with type as the menu's grouping axis, a
+   flagged person sat below every business row and you had to scroll to discover
+   it existed. The pill surfaces it at the top level instead, and says how many,
+   which a bare dot could not.
+
+   The pill takes the worst status in the group and its matching tag colour, so
+   a fail outranks a review and reads red rather than amber. */
 function typeTabsHtml(parties, inMenu = false) {
   const groups = [
     { key: 'business', icon: 'storefront', label: 'Businesses', items: parties.filter((b) => !isPerson(b)) },
@@ -3019,7 +3031,7 @@ function typeTabsHtml(parties, inMenu = false) {
         <span class="material-symbols-rounded">${g.icon}</span>
         ${g.label}
         <span class="type-count">${g.items.length}</span>
-        ${flagged.length ? `<span class="flag-dot dot-${worst}" title="${flagged.length} flagged"></span>` : ''}
+        ${flagged.length ? `<span class="badge ${badgeClass[worst]} type-flag" title="${flagged.length} flagged">${flagged.length}</span>` : ''}
       </button>`;
   }).join('');
 }

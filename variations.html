@@ -354,6 +354,15 @@ body.hide-flag-dot .triage-row .flag-dot { display: none; }
 
 .party-type-tab .type-count { color: var(--color-text-tertiary); }
 
+/* Flagged count, in the status tag's own colours so it reads as the same
+   signal as the Review/Fail tags on the rows below. Tightened from the default
+   .badge -- a tab is a denser context than a row. */
+.party-type-tab .type-flag {
+  font: var(--font-secondary);
+  padding: 1px 7px;
+  line-height: 16px;
+}
+
 .party-type-tab.in-menu { padding: 12px 2px; }
 
 .party-type-tab.active .type-count { color: var(--color-brand-primary); opacity: 0.7; }
@@ -575,7 +584,7 @@ body {
   <header class="variation-head">
     <p class="vkey">P4 &middot; CHOSEN</p>
     <h2>Tabs in menu</h2>
-    <p class="thesis">Type tabs live inside the dropdown. A tab carries a dot when its type holds flagged parties.</p>
+    <p class="thesis">Type tabs live inside the dropdown. A tab carries a count pill, in the status tag colour, when its type holds flagged parties.</p>
   </header>
   <div class="wells">
 <div class="well">
@@ -588,13 +597,13 @@ body {
         <span class="material-symbols-rounded">storefront</span>
         Businesses
         <span class="type-count">14</span>
-        <span class="flag-dot dot-review" title="2 flagged"></span>
+        <span class="badge badge-review type-flag" title="2 flagged">2</span>
       </button>
       <button class="party-type-tab in-menu " data-type="person">
         <span class="material-symbols-rounded">person</span>
         People
         <span class="type-count">3</span>
-        <span class="flag-dot dot-review" title="1 flagged"></span>
+        <span class="badge badge-review type-flag" title="1 flagged">1</span>
       </button></div>
     <p class="menu-header"><span class="head-dot"></span>Flagged (2)</p>
     <button class="overflow-item" data-biz="marina">
@@ -781,7 +790,7 @@ body {
     </button>
   </div>
 </div></div>
-  <div class="note">The card keeps <b>one control</b> instead of two, and the tab strip only exists while you are actually choosing. Accepted cost: the dots are hidden until you open the menu &mdash; what P3 surfaces for free, this puts behind a click.</div>
+  <div class="note">The card keeps <b>one control</b> instead of two, and the tab strip only exists while you are actually choosing. Accepted cost: the pills are hidden until you open the menu &mdash; what P3 surfaces for free, this puts behind a click.</div>
 </article>
     
 <article class="variation">
@@ -1277,7 +1286,7 @@ body {
   <header class="variation-head">
     <p class="vkey">P3</p>
     <h2>Type tabs</h2>
-    <p class="thesis">One card. Type is promoted out of the menu into a tab level, and a tab carries a dot when its type holds flagged parties.</p>
+    <p class="thesis">One card. Type is promoted out of the menu into a tab band, with the same flagged count pill on each tab.</p>
   </header>
   <div class="wells">
 <div class="well">
@@ -1287,13 +1296,13 @@ body {
         <span class="material-symbols-rounded">storefront</span>
         Businesses
         <span class="type-count">14</span>
-        <span class="flag-dot dot-review" title="2 flagged"></span>
+        <span class="badge badge-review type-flag" title="2 flagged">2</span>
       </button>
       <button class="party-type-tab  " data-type="person">
         <span class="material-symbols-rounded">person</span>
         People
         <span class="type-count">3</span>
-        <span class="flag-dot dot-review" title="1 flagged"></span>
+        <span class="badge badge-review type-flag" title="1 flagged">1</span>
       </button></div>
   <div class="control"><button class="party-select" type="button"><span class="material-symbols-rounded party-type-icon">storefront</span><span class="party-select-name">Marina Holdings LLC</span><span class="material-symbols-rounded party-caret">expand_more</span></button><span class="party-select-counts">14 businesses <span class="badge badge-review">2 flagged</span></span></div>
   <div class="overflow-menu">
@@ -1483,7 +1492,7 @@ body {
     </button>
   </div>
 </div></div>
-  <div class="note">Same behaviour as P4, strip moved out onto the card. The dot on <b>People</b> says a person needs review <b>without you opening anything</b> &mdash; that is what the permanent strip buys. Cost: two controls, and a band that persists whether or not you are switching type.</div>
+  <div class="note">Same behaviour as P4, strip moved out onto the card. The <b>People 1</b> pill says a person needs review <b>without you opening anything</b> &mdash; that is what the permanent band buys. Cost: two controls, and a band that persists whether or not you are switching type.</div>
 </article>
   </div>
 
@@ -1496,7 +1505,7 @@ body {
       </div>
       <div>
         <dt>P3 and P4 are the same idea, priced differently</dt>
-        <dd>Both promote type out of the menu, so both let the menu group by flag. The only difference is whether the tab strip lives on the card or inside the dropdown &mdash; and that decides whether the flag dots are <b>always visible or only on open</b>. P3 pays a permanent strip to keep them visible; P4 keeps the card to one control and hides them. <b>P4 was chosen</b>, so the dots-behind-a-click cost is accepted; if flagged people turn out to be missed in testing, P3 is the fix and it is one toggle away.</dd>
+        <dd>Both promote type out of the menu, so both let the menu group by flag. The only difference is whether the tab strip lives on the card or inside the dropdown &mdash; and that decides whether the flagged count pills are <b>always visible or only on open</b>. P3 pays a permanent strip to keep them visible; P4 keeps the card to one control and hides them. <b>P4 was chosen</b>, so the pills-behind-a-click cost is accepted; if flagged people turn out to be missed in testing, P3 is the fix and it is one toggle away.</dd>
       </div>
       <div>
         <dt>P2's viability is a product question, not a design one</dt>
